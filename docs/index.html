@@ -103,7 +103,7 @@ var db=firebase.initializeApp({databaseURL:"https://gorodeet-default-rtdb.fireba
   <div id="ads"></div>
         <div id="pending"></div>
 
-  <footer onclick="openAdmin()">Город едет · времена по таблицам Мошковского АТП (moshkovo-atp.nso.ru), обновлено 30.10.2026</footer>
+  <footer>Город едет · времена по таблицам Мошковского АТП (moshkovo-atp.nso.ru), обновлено 30.10.2026</footer>
 </div>
 
 </div>
@@ -639,6 +639,14 @@ function showRequests(){
 }
 // обновление ближайших рейсов раз в 30 секунд
 setInterval(function(){if(route)renderNext();},30000);
+          ...предыдущий код...
+
+  var footerEl=document.querySelector("footer");
+  var holdTimer=null;
+  ...
+  document.addEventListener("keydown",function(e){
+    if(e.altKey && e.shiftKey && (e.key==="A"||e.key==="Ф"))openAdmin();
+  });
 </script>
 </body>
 </html>
