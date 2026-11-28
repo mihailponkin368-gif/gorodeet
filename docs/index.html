@@ -54,6 +54,11 @@ form.ad button{width:100%;background:var(--acc);border:none;color:#fff;padding:1
 footer{text-align:center;color:var(--mut);font-size:.78rem;margin-top:24px}
 .empty{color:var(--mut);padding:14px;font-size:.9rem;text-align:center}
 </style>
+<script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-database-compat.js"></script>
+<script>
+var db=firebase.initializeApp({databaseURL:"https://gorodeet-default-rtdb.firebaseio.com"}).database();
+</script>
 </head>
 <body>
 <div class="wrap">
@@ -561,7 +566,7 @@ function dirTable(title,cls,dot,trips,allStops){
 function addAd(e){
   e.preventDefault();
   var t=document.getElementById("adText").value.trim();
-  if(!t)return;
+  if(!t && !confirm("Отправить заявку без текста (только картинка)?"))return;
   var cityLabel=(city==="mosh"?"Мошково":"Болотное");
   db.ref("requests").push({city:city,text:t,date:Date.now()});
   fetch("https://formsubmit.co/ajax/mgaenkoff@yandex.ru",{
@@ -583,7 +588,9 @@ function renderAds(){
     var keys=Object.keys(ads).sort(function(a,b){return ads[b].date-ads[a].date;});
     if(!keys.length){box.innerHTML="<div class='empty'>Объявлений пока нет</div>";return;}
     keys.forEach(function(k){
-      var d=document.createElement("div");d.className="ad-item";d.textContent=ads[k].text;
+      var d=document.createElement("div");d.className="ad-item";
+      if(ads[k].img){var im=document.createElement("img");im.src=ads[k].img;im.style.cssText="width:100%;border-radius:10px;margin:4px 0 8px";d.appendChild(im);}
+      if(ads[k].text)d.appendChild(document.createTextNode(ads[k].text));
       if(isAdmin){
         var del=document.createElement("button");
         del.textContent="Удалить";del.style.cssText="margin-top:8px;background:#ef4444;border:none;color:#fff;padding:6px 12px;border-radius:8px;cursor:pointer";
@@ -614,7 +621,14 @@ function showRequests(){
       d.innerHTML="<b>"+(r.city==="mosh"?"Мошково":"Болотное")+"</b><br>"+r.text;
       var pub=document.createElement("button");
       pub.textContent="Опубликовать";pub.style.cssText="margin:8px 8px 0 0;background:#22c55e;border:none;color:#fff;padding:6px 12px;border-radius:8px;cursor:pointer";
-      pub.onclick=function(){db.ref("ads/"+r.city).push({text:r.text,date:Date.now()});db.ref("requests/"+k).remove();};
+      pub.onclick=function(){
+        var img=prompt("Ссылка на картинку (оставь пустой, если без картинки):")||"";
+        if(!img && !r.text){alert("Нужен текст или картинка");return;}
+        var obj={date:Date.now()};
+        if(r.text)obj.text=r.text;
+        if(img)obj.img=img;
+        db.ref("ads/"+r.city).push(obj);db.ref("requests/"+k).remove();
+      };
       var del=document.createElement("button");
       del.textContent="Отклонить";del.style.cssText="margin-top:8px;background:#6b7280;border:none;color:#fff;padding:6px 12px;border-radius:8px;cursor:pointer";
       del.onclick=function(){db.ref("requests/"+k).remove();};
