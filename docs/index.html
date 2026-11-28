@@ -1,5 +1,10 @@
 <!DOCTYPE html>
 <html lang="ru">
+<script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-database-compat.js"></script>
+<script>
+var db=firebase.initializeApp({databaseURL:"https://gorodeet-default-rtdb.firebaseio.com"}).database();
+</script>
 <head>
 <script src="https://unpkg.com/@vkontakte/vk-bridge/dist/browser.min.js"
         onload="if (window.vkBridge) { vkBridge.send('VKWebAppInit'); }"></script>
