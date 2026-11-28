@@ -451,9 +451,14 @@ function addAd(e){
   e.preventDefault();
   var t=document.getElementById("adText").value.trim();
   if(!t)return;
-  var ads=[];try{ads=JSON.parse(localStorage.getItem("ads")||"[]");}catch(_){}
-  ads.unshift(t);localStorage.setItem("ads",JSON.stringify(ads));
-  document.getElementById("adText").value="";renderAds();
+  var cityLabel=(city==="mosh"?"Мошково":"Болотное");
+  fetch("https://formsubmit.co/ajax/mgaenkoff@yandex.ru",{
+    method:"POST",
+    headers:{"Content-Type":"application/json","Accept":"application/json"},
+    body:JSON.stringify({_subject:"Заявка на рекламу — "+cityLabel,Город:cityLabel,Текст:t})
+  }).then(function(){alert("Заявка отправлена. Она появится после проверки.");})
+    .catch(function(){alert("Ошибка отправки, попробуйте ещё раз");});
+  document.getElementById("adText").value="";
 }
 function renderAds(){
   var ads=[];try{ads=JSON.parse(localStorage.getItem("ads")||"[]");}catch(_){}
@@ -461,7 +466,6 @@ function renderAds(){
   if(!ads.length){box.innerHTML="<div class='empty'>Объявлений пока нет</div>";return;}
   ads.forEach(function(t){var d=document.createElement("div");d.className="ad-item";d.textContent=t;box.appendChild(d);});
 }
-renderAds();
 
 // обновление ближайших рейсов раз в 30 секунд
 setInterval(function(){if(city==="mosh")renderNext();},30000);
