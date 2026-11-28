@@ -569,10 +569,10 @@ function addAd(e){
   if(!t && !confirm("Отправить заявку без текста (только картинка)?"))return;
   var cityLabel=(city==="mosh"?"Мошково":"Болотное");
   db.ref("requests").push({city:city,text:t,date:Date.now()});
-  fetch("https://formsubmit.co/ajax/mgaenkoff@yandex.ru",{
+  fetch("https://script.google.com/macros/s/AKfycbzw5nYN59b3QskYhRIR2SPUW73qerWpE0mbNFiW-HAGJ_WQfOeqd6KXNTulLFhENI1DXQ/exec",{
     method:"POST",
-    headers:{"Content-Type":"application/json","Accept":"application/json"},
-    body:JSON.stringify({_subject:"Заявка на рекламу — "+cityLabel,Город:cityLabel,Текст:t})
+    headers:{"Content-Type":"text/plain;charset=utf-8"},
+    body:JSON.stringify({city:cityLabel,text:t})
   });
   document.getElementById("adText").value="";
   alert("Заявка отправлена. Она появится после проверки.");
