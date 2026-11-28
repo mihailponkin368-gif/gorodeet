@@ -4,6 +4,29 @@
 <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-database-compat.js"></script>
 <script>
 var db=firebase.initializeApp({databaseURL:"https://gorodeet-default-rtdb.firebaseio.com"}).database();
+        document.addEventListener("keydown",function(e){
+  if(!(e.altKey&&e.shiftKey&&(e.key==="D"||e.key==="В")))return;
+  db.ref("ads").once("value",function(s){
+    var all=s.val()||{},lines=[];
+    Object.keys(all).forEach(function(city){
+      Object.keys(all[city]||{}).forEach(function(k){
+        var a=all[city][k]||{};
+        lines.push(city+" | "+k+" | "+(a.text||"(без текста)"));
+      });
+    });
+    if(!lines.length){alert("Объявлений нет");return;}
+    var n=prompt("Введи номер строки для удаления:\n\n"+
+      lines.map(function(l,i){return (i+1)+" — "+l;}).join("\n")+
+      "\n\n0 или пусто — выйти");
+    if(!n)return;
+    n=parseInt(n,10);
+    if(!n||n<1||n>lines.length)return;
+    var p=lines[n-1].split(" | ");
+    db.ref("ads/"+p[0]+"/"+p[1]).remove(function(err){
+      alert(err?("Не удалилось: "+err):"Удалено");
+    });
+  });
+});
 </script>
 <head>
 <script src="https://unpkg.com/@vkontakte/vk-bridge/dist/browser.min.js"
