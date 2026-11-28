@@ -608,12 +608,14 @@ function renderAds(){
   db.ref("ads/"+city).on("value",function(snap){
     box.innerHTML="";
     var ads=snap.val()||{};
-    var keys=Object.keys(ads).sort(function(a,b){return ads[b].date-ads[a].date;});
+    var keys=Object.keys(ads).sort(function(a,b){return (ads[b].date||0)-(ads[a].date||0);});
     if(!keys.length){box.innerHTML="<div class='empty'>Объявлений пока нет</div>";return;}
     keys.forEach(function(k){
+      var a=ads[k]||{},t=a.text||"";
+      var isImg=/\.(jpe?g|png|gif|webp)(\?|$)/i.test(t);
       var d=document.createElement("div");d.className="ad-item";
-      if(ads[k].img){var im=document.createElement("img");im.src=ads[k].img;im.style.cssText="width:100%;border-radius:10px;margin:4px 0 8px";d.appendChild(im);}
-      if(ads[k].text)d.appendChild(document.createTextNode(ads[k].text));
+      if(a.img||isImg){var im=document.createElement("img");im.src=a.img||t;im.style.cssText="width:100%;border-radius:10px;margin:4px 0 8px";d.appendChild(im);}
+      if(t&&!isImg)d.appendChild(document.createTextNode(t));
       if(isAdmin){
         var del=document.createElement("button");
         del.textContent="Удалить";del.style.cssText="margin-top:8px;background:#ef4444;border:none;color:#fff;padding:6px 12px;border-radius:8px;cursor:pointer";
