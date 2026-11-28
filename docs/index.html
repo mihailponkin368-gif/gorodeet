@@ -496,7 +496,8 @@ function pick(c){
     B.forEach(function(r){var o=document.createElement("option");o.value=r.id;o.textContent=r.n;sel.appendChild(o);});
     route=B[0];fillStops();
 }
-  render();
+    render();
+  renderAds();
 }
 function back(){document.getElementById("appScreen").hidden=true;document.getElementById("cityScreen").hidden=false;}
 
@@ -606,7 +607,9 @@ var isAdmin=false;
 function renderAds(){
   var box=document.getElementById("ads");
   box.innerHTML="<div class='empty'>Загрузка…</div>";
-  if(window._adsRef)window._adsRef.off();window._adsRef=db.ref("ads/"+city);window._adsRef.on("value",function(snap){
+  var myCity=city;
+  if(window._adsRef)window._adsRef.off();window._adsRef=db.ref("ads/"+(city||"mosh"));window._adsRef.on("value",function(snap){
+    if(myCity!==city)return;
     box.innerHTML="";
     var ads=snap.val()||{};
     var keys=Object.keys(ads).sort(function(a,b){return (ads[b].date||0)-(ads[a].date||0);});
