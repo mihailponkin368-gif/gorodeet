@@ -628,7 +628,7 @@ function renderAds(){
       var a=ads[k]||{},t=a.text||"";
       var isImg=/\.(jpe?g|png|gif|webp)(\?|$)/i.test(t);
       var d=document.createElement("div");d.className="ad-item";
-     if(a.img||isImg){var im=document.createElement("img");im.src=a.img||t;im.style.cssText="width:100%;height:150px;object-fit:fill;border-radius:14px;margin:4px 0 8px;display:block";d.appendChild(im);}
+     if(a.img||isImg){var im=document.createElement("img");im.src=a.img||t;im.style.cssText="width:100%;height:150px;object-fit:cover;border-radius:14px;margin:4px 0 8px;display:block";d.appendChild(im);}
       if(t&&!isImg)d.appendChild(document.createTextNode(t));
       if(isAdmin){
         var del=document.createElement("button");
