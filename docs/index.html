@@ -604,11 +604,22 @@ var ADMIN_PIN="123456ss"; // смени на свой пин!
 var isAdmin=false;
 
 function renderAds(){
-  var box=document.getElementById("ads");box.innerHTML="<div class='empty'>Загрузка…</div>";
+  var box=document.getElementById("ads");
+  box.innerHTML="<div class='empty'>Загрузка…</div>";
   db.ref("ads/"+city).on("value",function(snap){
     box.innerHTML="";
     var ads=snap.val()||{};
     var keys=Object.keys(ads).sort(function(a,b){return (ads[b].date||0)-(ads[a].date||0);});
+    var bn=null;
+    [].forEach.call(document.querySelectorAll("div,section"),function(b){
+      if(bn)return;
+      var t=(b.textContent||"").replace(/\s+/g," ");
+      if(t.indexOf("Ваше объявление здесь")>-1&&t.indexOf("Заполните форму")>-1&&b.querySelectorAll("*").length<=4&&!b.querySelector("#ads"))bn=b;
+    });
+    if(bn){
+      bn.parentNode.insertBefore(box,bn);
+      bn.style.display=keys.length?"none":"";
+    }
     if(!keys.length){box.innerHTML="<div class='empty'>Объявлений пока нет</div>";return;}
     keys.forEach(function(k){
       var a=ads[k]||{},t=a.text||"";
@@ -626,7 +637,6 @@ function renderAds(){
     });
   });
 }
-
 function openAdmin(){
   var p=prompt("Пин-код администратора:");
   if(p===ADMIN_PIN){isAdmin=true;alert("Режим админа включён");renderAds();showRequests();}
