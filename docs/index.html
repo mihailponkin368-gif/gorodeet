@@ -606,7 +606,7 @@ var isAdmin=false;
 function renderAds(){
   var box=document.getElementById("ads");
   box.innerHTML="<div class='empty'>Загрузка…</div>";
-  db.ref("ads/"+city).on("value",function(snap){
+  if(window._adsRef)window._adsRef.off();window._adsRef=db.ref("ads/"+city);window._adsRef.on("value",function(snap){
     box.innerHTML="";
     var ads=snap.val()||{};
     var keys=Object.keys(ads).sort(function(a,b){return (ads[b].date||0)-(ads[a].date||0);});
