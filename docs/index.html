@@ -96,8 +96,9 @@ footer{text-align:center;color:var(--mut);font-size:.78rem;margin-top:24px}
     <button type="submit">Разместить</button>
   </form>
   <div id="ads"></div>
+        <div id="pending"></div>
 
-  <footer>Город едет · времена по таблицам Мошковского АТП (moshkovo-atp.nso.ru), обновлено 30.10.2026</footer>
+  <footer onclick="openAdmin()">Город едет · времена по таблицам Мошковского АТП (moshkovo-atp.nso.ru), обновлено 30.10.2026</footer>
 </div>
 
 </div>
@@ -562,21 +563,66 @@ function addAd(e){
   var t=document.getElementById("adText").value.trim();
   if(!t)return;
   var cityLabel=(city==="mosh"?"Мошково":"Болотное");
+  db.ref("requests").push({city:city,text:t,date:Date.now()});
   fetch("https://formsubmit.co/ajax/mgaenkoff@yandex.ru",{
     method:"POST",
     headers:{"Content-Type":"application/json","Accept":"application/json"},
     body:JSON.stringify({_subject:"Заявка на рекламу — "+cityLabel,Город:cityLabel,Текст:t})
-  }).then(function(){alert("Заявка отправлена. Она появится после проверки.");})
-    .catch(function(){alert("Ошибка отправки, попробуйте ещё раз");});
+  });
   document.getElementById("adText").value="";
+  alert("Заявка отправлена. Она появится после проверки.");
 }
+var ADMIN_PIN="123456ss"; // смени на свой пин!
+var isAdmin=false;
+
 function renderAds(){
-  var ads=[];try{ads=JSON.parse(localStorage.getItem("ads")||"[]");}catch(_){}
-  var box=document.getElementById("ads");box.innerHTML="";
-  if(!ads.length){box.innerHTML="<div class='empty'>Объявлений пока нет</div>";return;}
-  ads.forEach(function(t){var d=document.createElement("div");d.className="ad-item";d.textContent=t;box.appendChild(d);});
+  var box=document.getElementById("ads");box.innerHTML="<div class='empty'>Загрузка…</div>";
+  db.ref("ads/"+city).on("value",function(snap){
+    box.innerHTML="";
+    var ads=snap.val()||{};
+    var keys=Object.keys(ads).sort(function(a,b){return ads[b].date-ads[a].date;});
+    if(!keys.length){box.innerHTML="<div class='empty'>Объявлений пока нет</div>";return;}
+    keys.forEach(function(k){
+      var d=document.createElement("div");d.className="ad-item";d.textContent=ads[k].text;
+      if(isAdmin){
+        var del=document.createElement("button");
+        del.textContent="Удалить";del.style.cssText="margin-top:8px;background:#ef4444;border:none;color:#fff;padding:6px 12px;border-radius:8px;cursor:pointer";
+        del.onclick=function(){if(confirm("Удалить объявление?"))db.ref("ads/"+city+"/"+k).remove();};
+        d.appendChild(del);
+      }
+      box.appendChild(d);
+    });
+  });
 }
 
+function openAdmin(){
+  var p=prompt("Пин-код администратора:");
+  if(p===ADMIN_PIN){isAdmin=true;alert("Режим админа включён");renderAds();showRequests();}
+}
+
+function showRequests(){
+  if(!isAdmin)return;
+  var box=document.getElementById("pending");
+  db.ref("requests").on("value",function(snap){
+    box.innerHTML="<h3 class='sec'>Заявки на модерацию</h3>";
+    var reqs=snap.val()||{};
+    var keys=Object.keys(reqs).sort(function(a,b){return reqs[b].date-reqs[a].date;});
+    if(!keys.length){box.innerHTML+="<div class='empty'>Новых заявок нет</div>";return;}
+    keys.forEach(function(k){
+      var r=reqs[k];
+      var d=document.createElement("div");d.className="ad-item";
+      d.innerHTML="<b>"+(r.city==="mosh"?"Мошково":"Болотное")+"</b><br>"+r.text;
+      var pub=document.createElement("button");
+      pub.textContent="Опубликовать";pub.style.cssText="margin:8px 8px 0 0;background:#22c55e;border:none;color:#fff;padding:6px 12px;border-radius:8px;cursor:pointer";
+      pub.onclick=function(){db.ref("ads/"+r.city).push({text:r.text,date:Date.now()});db.ref("requests/"+k).remove();};
+      var del=document.createElement("button");
+      del.textContent="Отклонить";del.style.cssText="margin-top:8px;background:#6b7280;border:none;color:#fff;padding:6px 12px;border-radius:8px;cursor:pointer";
+      del.onclick=function(){db.ref("requests/"+k).remove();};
+      d.appendChild(pub);d.appendChild(del);
+      box.appendChild(d);
+    });
+  });
+}
 // обновление ближайших рейсов раз в 30 секунд
 setInterval(function(){if(route)renderNext();},30000);
 </script>
