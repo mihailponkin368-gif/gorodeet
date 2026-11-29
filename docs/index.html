@@ -485,6 +485,7 @@ var DN=["вс","пн","вт","ср","чт","пт","сб"];
 var city=null,route=null,stop=null;
 function pick(c){
   city=c;
+  try{localStorage.setItem("ge_city",c)}catch(e){}
   document.getElementById("cityScreen").hidden=true;
   document.getElementById("appScreen").hidden=false;
   document.getElementById("cityName").textContent=(c==="mosh"?"р. п. Мошково":"г. Болотное");
@@ -684,6 +685,8 @@ setInterval(function(){if(route)renderNext();},30000);
     if(e.altKey && e.shiftKey && (e.key==="A"||e.key==="Ф"))openAdmin();
   });
         setTimeout(function(){renderAds();},3000);
+        var _sv=null;try{_sv=localStorage.getItem("ge_city")}catch(e){}
+if(_sv)pick(_sv);
 </script>
 </body>
 </html>
