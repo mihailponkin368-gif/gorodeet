@@ -1,6 +1,36 @@
 <!DOCTYPE html>
 <html lang="ru">
+<script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-database-compat.js"></script>
+<script>
+var db=firebase.initializeApp({databaseURL:"https://gorodeet-default-rtdb.firebaseio.com"}).database();
+        document.addEventListener("keydown",function(e){
+  if(!(e.altKey&&e.shiftKey&&(e.key==="D"||e.key==="В")))return;
+  db.ref("ads").once("value",function(s){
+    var all=s.val()||{},lines=[];
+    Object.keys(all).forEach(function(city){
+      Object.keys(all[city]||{}).forEach(function(k){
+        var a=all[city][k]||{};
+        lines.push(city+" | "+k+" | "+(a.text||"(без текста)"));
+      });
+    });
+    if(!lines.length){alert("Объявлений нет");return;}
+    var n=prompt("Введи номер строки для удаления:\n\n"+
+      lines.map(function(l,i){return (i+1)+" — "+l;}).join("\n")+
+      "\n\n0 или пусто — выйти");
+    if(!n)return;
+    n=parseInt(n,10);
+    if(!n||n<1||n>lines.length)return;
+    var p=lines[n-1].split(" | ");
+    db.ref("ads/"+p[0]+"/"+p[1]).remove(function(err){
+      alert(err?("Не удалилось: "+err):"Удалено");
+    });
+  });
+});
+</script>
 <head>
+<script src="https://unpkg.com/@vkontakte/vk-bridge/dist/browser.min.js"
+        onload="if (window.vkBridge) { vkBridge.send('VKWebAppInit'); }"></script>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Город едет</title>
@@ -47,6 +77,11 @@ form.ad button{width:100%;background:var(--acc);border:none;color:#fff;padding:1
 footer{text-align:center;color:var(--mut);font-size:.78rem;margin-top:24px}
 .empty{color:var(--mut);padding:14px;font-size:.9rem;text-align:center}
 </style>
+<script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-database-compat.js"></script>
+<script>
+var db=firebase.initializeApp({databaseURL:"https://gorodeet-default-rtdb.firebaseio.com"}).database();
+</script>
 </head>
 <body>
 <div class="wrap">
@@ -89,8 +124,10 @@ footer{text-align:center;color:var(--mut);font-size:.78rem;margin-top:24px}
     <button type="submit">Разместить</button>
   </form>
   <div id="ads"></div>
+        <div id="pending"></div>
 
-  <footer>Город едет · времена по таблицам Мошковского АТП (moshkovo-atp.nso.ru), обновлено 30.10.2026</footer>
+ <footer>Город едет · времена по таблицам Мошковского АТП (moshkovo-atp.nso.ru), обновлено 30.10.2026<br>
+<a href="https://disk.yandex.ru/i/lkpam7G3jBCf6A" style="color:#8b90a8;text-decoration:underline" target="_blank">Политика конфиденциальности</a></footer>
 </div>
 
 </div>
@@ -314,6 +351,114 @@ var R=[
  {d:"f",m:"ежд",t:{"р.п. Мошково":"20:10"}}],
  info:"Отправления из Мошково (по документу минтранса НСО). Промежуточные остановки — по трассе маршрута; их точные времена в открытых источниках не публикуются, обратные рейсы (Новосибирск → Мошково) тоже"}
 ];
+ // ================== ДАННЫЕ: БОЛОТНОЕ (МУП «Болотнинское АТП») ==================
+var B=[
+{id:"1",n:"№1 — В. Городок — Вокзал — Зап. Переезд",s:["В.Городок","Вокзал","Зап.Переезд"],tr:[
+ {d:"f",t:{"В.Городок":"07:15","Вокзал":"07:22","Зап.Переезд":"07:34"}},
+ {d:"f",t:{"В.Городок":"08:10","Вокзал":"08:22","Зап.Переезд":"08:34"}},
+ {d:"f",t:{"В.Городок":"08:58","Вокзал":"09:10","Зап.Переезд":"09:22"}},
+ {d:"f",t:{"В.Городок":"09:46","Вокзал":"09:58","Зап.Переезд":"10:10"}},
+ {d:"f",t:{"В.Городок":"10:34","Вокзал":"11:10","Зап.Переезд":"11:22"}},
+ {d:"f",t:{"В.Городок":"11:46","Вокзал":"11:58","Зап.Переезд":"12:10"}},
+ {d:"f",t:{"В.Городок":"12:34","Вокзал":"12:46","Зап.Переезд":"12:58"}},
+ {d:"f",t:{"В.Городок":"13:22","Вокзал":"13:34","Зап.Переезд":"13:46"}},
+ {d:"f",t:{"В.Городок":"14:10","Вокзал":"14:22","Зап.Переезд":"14:34"}},
+ {d:"f",t:{"В.Городок":"14:58","Вокзал":"15:10","Зап.Переезд":"15:22"}},
+ {d:"f",t:{"В.Городок":"15:46","Вокзал":"15:58","Зап.Переезд":"16:10"}},
+ {d:"f",t:{"В.Городок":"16:34","Вокзал":"16:46","Зап.Переезд":"16:58"}},
+ {d:"f",t:{"В.Городок":"17:22","Вокзал":"17:34","Зап.Переезд":"17:46"}},
+ {d:"f",t:{"В.Городок":"18:10","Вокзал":"18:22","Зап.Переезд":"18:34"}},
+ {d:"f",t:{"В.Городок":"18:58","Вокзал":"19:10","Зап.Переезд":"19:22"}},
+ {d:"f",t:{"В.Городок":"20:10","Вокзал":"20:22","Зап.Переезд":"20:34"}},
+ {d:"f",t:{"В.Городок":"20:58","Вокзал":"21:10","Зап.Переезд":"21:22"}},
+ {d:"r",t:{"Зап.Переезд":"07:34","Вокзал":"07:46"}},
+ {d:"r",t:{"Зап.Переезд":"08:34","Вокзал":"08:46"}},
+ {d:"r",t:{"Зап.Переезд":"09:22","Вокзал":"09:34"}},
+ {d:"r",t:{"Зап.Переезд":"10:10","Вокзал":"10:22"}},
+ {d:"r",t:{"Зап.Переезд":"11:22","Вокзал":"11:34"}},
+ {d:"r",t:{"Зап.Переезд":"12:10","Вокзал":"12:22"}},
+ {d:"r",t:{"Зап.Переезд":"12:58","Вокзал":"13:10"}},
+ {d:"r",t:{"Зап.Переезд":"13:46","Вокзал":"13:58"}},
+ {d:"r",t:{"Зап.Переезд":"14:34","Вокзал":"14:46"}},
+ {d:"r",t:{"Зап.Переезд":"15:22","Вокзал":"15:34"}},
+ {d:"r",t:{"Зап.Переезд":"16:10","Вокзал":"16:22"}},
+ {d:"r",t:{"Зап.Переезд":"16:58","Вокзал":"17:10"}},
+ {d:"r",t:{"Зап.Переезд":"17:46","Вокзал":"17:58"}},
+ {d:"r",t:{"Зап.Переезд":"18:34","Вокзал":"18:46"}},
+ {d:"r",t:{"Зап.Переезд":"19:22","Вокзал":"19:58"}},
+ {d:"r",t:{"Зап.Переезд":"20:34","Вокзал":"20:46"}},
+ {d:"r",t:{"Зап.Переезд":"21:22","Вокзал":"21:34"}}
+],info:"Городской. Время отправления обратно из Зап. Переезда в таблице АТП совпадает с временем прибытия"},
+{id:"3",n:"№3 — Вокзал — Лесхоз",s:["Вокзал","Лесхоз"],tr:[
+ {d:"f",t:{"Вокзал":"07:12","Лесхоз":"07:30"}},
+ {d:"f",t:{"Вокзал":"08:12","Лесхоз":"08:36"}},
+ {d:"f",t:{"Вокзал":"09:00","Лесхоз":"09:24"}},
+ {d:"f",t:{"Вокзал":"10:12","Лесхоз":"10:36"}},
+ {d:"f",t:{"Вокзал":"11:00","Лесхоз":"11:24"}},
+ {d:"f",t:{"Вокзал":"11:48","Лесхоз":"12:12"}},
+ {d:"f",t:{"Вокзал":"12:36","Лесхоз":"13:00"}},
+ {d:"f",t:{"Вокзал":"13:24","Лесхоз":"13:48"}},
+ {d:"f",t:{"Вокзал":"14:12","Лесхоз":"14:36"}},
+ {d:"f",t:{"Вокзал":"15:00","Лесхоз":"15:24"}},
+ {d:"f",t:{"Вокзал":"15:48","Лесхоз":"16:12"}},
+ {d:"f",t:{"Вокзал":"16:36","Лесхоз":"17:00"}},
+ {d:"f",t:{"Вокзал":"17:24","Лесхоз":"17:48"}},
+ {d:"f",t:{"Вокзал":"18:12","Лесхоз":"18:36"}},
+ {d:"f",t:{"Вокзал":"19:24","Лесхоз":"19:48"}},
+ {d:"f",t:{"Вокзал":"20:12","Лесхоз":"20:36"}},
+ {d:"f",t:{"Вокзал":"21:00","Лесхоз":"21:24"}}
+],info:"Обратные рейсы (Лесхоз — Вокзал) в таблице АТП отдельно не расписаны. Диспетчер: 22-476"},
+{id:"4",n:"№4 — Бугринка — Вокзал — Набережная",s:["Ж/д вокзал","Бугринка","Набережная"],tr:[
+ {d:"f",m:"пн-сб",t:{"Ж/д вокзал":"06:35"}},
+ {d:"f",m:"пн-сб",t:{"Ж/д вокзал":"07:50"}},
+ {d:"f",m:"пн-сб",t:{"Ж/д вокзал":"09:00"}},
+ {d:"f",m:"пн-сб",no:"с заездом на молкомбинат",t:{"Ж/д вокзал":"09:50"}},
+ {d:"f",m:"пн-сб",t:{"Ж/д вокзал":"13:00"}},
+ {d:"f",m:"пн-сб",t:{"Ж/д вокзал":"16:10"}},
+ {d:"f",m:"пн-сб",t:{"Ж/д вокзал":"17:20"}},
+ {d:"f",m:"пн-сб",t:{"Ж/д вокзал":"18:15"}},
+ {d:"r",m:"пн-сб",t:{"Бугринка":"07:00"}},
+ {d:"r",m:"пн-сб",no:"с заездом на молкомбинат",t:{"Бугринка":"08:20"}},
+ {d:"r",m:"пн-сб",t:{"Бугринка":"09:20"}},
+ {d:"r",m:"пн-сб",no:"с заездом на молкомбинат",t:{"Бугринка":"10:10"}},
+ {d:"r",m:"пн-сб",t:{"Бугринка":"13:20"}},
+ {d:"r",m:"пн-сб",t:{"Бугринка":"16:35"}},
+ {d:"r",m:"пн-сб",t:{"Бугринка":"17:45"}},
+ {d:"r",m:"пн-сб",t:{"Бугринка":"18:40"}},
+ {d:"f",m:"пн-сб",t:{"Ж/д вокзал":"07:30"}},
+ {d:"f",m:"пн-сб",t:{"Ж/д вокзал":"08:40"}},
+ {d:"f",m:"пн-сб",t:{"Ж/д вокзал":"16:55"}},
+ {d:"f",m:"пн-сб",t:{"Ж/д вокзал":"17:55"}},
+ {d:"f",m:"пн-сб",t:{"Ж/д вокзал":"19:00"}},
+ {d:"r",m:"пн-сб",t:{"Набережная":"07:40"}},
+ {d:"r",m:"пн-сб",t:{"Набережная":"08:50"}},
+ {d:"r",m:"пн-сб",t:{"Набережная":"17:10"}},
+ {d:"r",m:"пн-сб",t:{"Набережная":"18:05"}}
+],info:"Выходной — воскресенье. Часть рейсов через д/сад «Сказка» (07:15, 08:00, 16:45, 17:30). Время прибытия в конечные пункты в таблице не указано. Диспетчер: 22-476"},
+{id:"5/1",n:"№5/1 — Болотное — Дивинка",s:["Болотное","Дивинка"],tr:[
+ {d:"f",t:{"Болотное":"06:45"}},{d:"f",t:{"Болотное":"09:00"}},
+ {d:"f",t:{"Болотное":"13:00"}},{d:"f",t:{"Болотное":"16:00"}},
+ {d:"f",t:{"Болотное":"18:30"}},{d:"f",t:{"Болотное":"20:30"}},
+ {d:"f",m:"вс",t:{"Болотное":"11:00"}},
+ {d:"r",t:{"Дивинка":"07:00"}},{d:"r",t:{"Дивинка":"09:15"}},
+ {d:"r",t:{"Дивинка":"13:15"}},{d:"r",t:{"Дивинка":"16:15"}},
+ {d:"r",t:{"Дивинка":"18:45"}},{d:"r",t:{"Дивинка":"20:45"}},
+ {d:"r",m:"вс",t:{"Дивинка":"11:15"}}
+],info:"Пригородный. Диспетчер: 22-476"},
+{id:"5/2",n:"№5/2 — Болотное — Бор",s:["Болотное","Бор"],tr:[
+ {d:"f",t:{"Болотное":"07:30"}},{d:"f",t:{"Болотное":"11:30"}},
+ {d:"f",t:{"Болотное":"13:30"}},{d:"f",t:{"Болотное":"18:00"}},
+ {d:"r",t:{"Бор":"07:45"}},{d:"r",t:{"Бор":"11:45"}},
+ {d:"r",t:{"Бор":"13:45"}},{d:"r",t:{"Бор":"18:15"}}
+],info:"Пригородный. Диспетчер: 22-476"},
+{id:"5/3",n:"№5/3 — Болотное — Баратаевка",s:["Болотное","Баратаевка"],tr:[
+ {d:"f",t:{"Болотное":"08:00"}},{d:"f",t:{"Болотное":"12:00"}},
+ {d:"f",t:{"Болотное":"17:00"}},{d:"f",t:{"Болотное":"19:30"}},
+ {d:"r",t:{"Баратаевка":"08:30"}},{d:"r",t:{"Баратаевка":"12:30"}},
+ {d:"r",t:{"Баратаевка":"17:30"}},{d:"r",t:{"Баратаевка":"20:00"}}
+],info:"Пригородный. Диспетчер: 22-476"}
+];
+
 
 // ================== ДНИ НЕДЕЛИ ==================
 var D={"пн":1,"вт":2,"ср":3,"чт":4,"пт":5,"сб":6,"вс":0};
@@ -341,6 +486,7 @@ var DN=["вс","пн","вт","ср","чт","пт","сб"];
 var city=null,route=null,stop=null;
 function pick(c){
   city=c;
+  try{localStorage.setItem("ge_city",c)}catch(e){}
   document.getElementById("cityScreen").hidden=true;
   document.getElementById("appScreen").hidden=false;
   document.getElementById("cityName").textContent=(c==="mosh"?"р. п. Мошково":"г. Болотное");
@@ -349,13 +495,11 @@ function pick(c){
     R.forEach(function(r){var o=document.createElement("option");o.value=r.id;o.textContent=r.n;sel.appendChild(o);});
     route=R[0];fillStops();
   }else{
-    sel.innerHTML="<option>— нет данных —</option>";
-    document.getElementById("stopSel").innerHTML="<option>—</option>";
-    document.getElementById("next").innerHTML="<div class='empty'>Таблицы Болотнинского АТП пока не внесены. Пришлите скрины расписаний с сайта bolotnoe-atp — и они появятся здесь.</div>";
-    document.getElementById("sched").innerHTML="";
-    document.getElementById("live").textContent="";
-  }
-  render();
+    B.forEach(function(r){var o=document.createElement("option");o.value=r.id;o.textContent=r.n;sel.appendChild(o);});
+    route=B[0];fillStops();
+}
+    render();
+  renderAds();
 }
 function back(){document.getElementById("appScreen").hidden=true;document.getElementById("cityScreen").hidden=false;}
 
@@ -367,7 +511,7 @@ function fillStops(){
 document.addEventListener("DOMContentLoaded",function(){
   var rs=document.getElementById("routeSel");
   rs.addEventListener("change",function(){
-    route=R.filter(function(r){return r.id===rs.value;})[0];fillStops();renderSched();
+    route=R.concat(B).filter(function(r){return r.id===rs.value;})[0];fillStops();renderSched();
   });
   var ss=document.getElementById("stopSel");
   ss.addEventListener("change",function(){stop=ss.value;renderNext();});
@@ -380,7 +524,7 @@ function todayDow(){return new Date().getDay();}
 
 function renderNext(){
   var box=document.getElementById("next");
-  if(city!=="mosh")return;
+  if(!route)return;
   box.innerHTML="";
   var dow=todayDow(),now=nowMin(),list=[];
   route.tr.forEach(function(tr){
@@ -415,7 +559,7 @@ function humanMin(m){
 
 function renderSched(){
   var box=document.getElementById("sched");box.innerHTML="";
-  if(city!=="mosh")return;
+  if(!route)return;
   var info=route.info?"<div class='info-box'>"+route.info+"</div>":"";
   var f=route.tr.filter(function(t){return t.d==="f";});
   var r=route.tr.filter(function(t){return t.d==="r";});
@@ -448,21 +592,102 @@ function dirTable(title,cls,dot,trips,allStops){
 function addAd(e){
   e.preventDefault();
   var t=document.getElementById("adText").value.trim();
-  if(!t)return;
-  var ads=[];try{ads=JSON.parse(localStorage.getItem("ads")||"[]");}catch(_){}
-  ads.unshift(t);localStorage.setItem("ads",JSON.stringify(ads));
-  document.getElementById("adText").value="";renderAds();
+  if(!t && !confirm("Отправить заявку без текста (только картинка)?"))return;
+  var cityLabel=(city==="mosh"?"Мошково":"Болотное");
+  db.ref("requests").push({city:city,text:t,date:Date.now()});
+  fetch("https://script.google.com/macros/s/AKfycbzw5nYN59b3QskYhRIR2SPUW73qerWpE0mbNFiW-HAGJ_WQfOeqd6KXNTulLFhENI1DXQ/exec",{
+    method:"POST",
+    headers:{"Content-Type":"text/plain;charset=utf-8"},
+    body:JSON.stringify({city:cityLabel,text:t})
+  });
+  document.getElementById("adText").value="";
+  alert("Заявка отправлена. Она появится после проверки.");
 }
-function renderAds(){
-  var ads=[];try{ads=JSON.parse(localStorage.getItem("ads")||"[]");}catch(_){}
-  var box=document.getElementById("ads");box.innerHTML="";
-  if(!ads.length){box.innerHTML="<div class='empty'>Объявлений пока нет</div>";return;}
-  ads.forEach(function(t){var d=document.createElement("div");d.className="ad-item";d.textContent=t;box.appendChild(d);});
-}
-renderAds();
+var ADMIN_PIN="123456ss"; // смени на свой пин!
+var isAdmin=false;
 
+function renderAds(){
+  var box=document.getElementById("ads");
+  box.innerHTML="<div class='empty'>Загрузка…</div>";
+  var myCity=city;
+  if(window._adsRef)window._adsRef.off();window._adsRef=db.ref("ads/"+(city||"mosh"));window._adsRef.on("value",function(snap){
+    if(myCity!==city)return;
+    box.innerHTML="";
+    var ads=snap.val()||{};
+    var keys=Object.keys(ads).sort(function(a,b){return (ads[b].date||0)-(ads[a].date||0);});
+    var bn=null;
+    [].forEach.call(document.querySelectorAll("div,section"),function(b){
+      if(bn)return;
+      var t=(b.textContent||"").replace(/\s+/g," ");
+      if(t.indexOf("Ваше объявление здесь")>-1&&t.indexOf("Заполните форму")>-1&&b.querySelectorAll("*").length<=4&&!b.querySelector("#ads"))bn=b;
+    });
+    if(bn){
+      bn.parentNode.insertBefore(box,bn);
+      bn.style.display=keys.length?"none":"";
+    }
+    if(!keys.length){box.innerHTML="<div class='empty'>Объявлений пока нет</div>";return;}
+    keys.forEach(function(k){
+      var a=ads[k]||{},t=a.text||"";
+      var isImg=/\.(jpe?g|png|gif|webp)(\?|$)/i.test(t);
+      var d=document.createElement("div");d.className="ad-item";
+     if(a.img||isImg){var im=document.createElement("img");im.src=a.img||t;im.style.cssText="width:100%;height:150px;object-fit:cover;border-radius:14px;margin:4px 0 8px;display:block";d.appendChild(im);}
+      if(t&&!isImg)d.appendChild(document.createTextNode(t));
+      if(isAdmin){
+        var del=document.createElement("button");
+        del.textContent="Удалить";del.style.cssText="margin-top:8px;background:#ef4444;border:none;color:#fff;padding:6px 12px;border-radius:8px;cursor:pointer";
+        del.onclick=function(){if(confirm("Удалить объявление?"))db.ref("ads/"+city+"/"+k).remove();};
+        d.appendChild(del);
+      }
+      box.appendChild(d);
+    });
+  });
+}
+function openAdmin(){
+  var p=prompt("Пин-код администратора:");
+  if(p===ADMIN_PIN){isAdmin=true;alert("Режим админа включён");renderAds();showRequests();}
+}
+
+function showRequests(){
+  if(!isAdmin)return;
+  var box=document.getElementById("pending");
+  db.ref("requests").on("value",function(snap){
+    box.innerHTML="<h3 class='sec'>Заявки на модерацию</h3>";
+    var reqs=snap.val()||{};
+    var keys=Object.keys(reqs).sort(function(a,b){return reqs[b].date-reqs[a].date;});
+    if(!keys.length){box.innerHTML+="<div class='empty'>Новых заявок нет</div>";return;}
+    keys.forEach(function(k){
+      var r=reqs[k];
+      var d=document.createElement("div");d.className="ad-item";
+      d.innerHTML="<b>"+(r.city==="mosh"?"Мошково":"Болотное")+"</b><br>"+r.text;
+      var pub=document.createElement("button");
+      pub.textContent="Опубликовать";pub.style.cssText="margin:8px 8px 0 0;background:#22c55e;border:none;color:#fff;padding:6px 12px;border-radius:8px;cursor:pointer";
+      pub.onclick=function(){
+        var img=prompt("Ссылка на картинку (оставь пустой, если без картинки):")||"";
+        if(!img && !r.text){alert("Нужен текст или картинка");return;}
+        var obj={date:Date.now()};
+        if(r.text)obj.text=r.text;
+        if(img)obj.img=img;
+        db.ref("ads/"+r.city).push(obj);db.ref("requests/"+k).remove();
+      };
+      var del=document.createElement("button");
+      del.textContent="Отклонить";del.style.cssText="margin-top:8px;background:#6b7280;border:none;color:#fff;padding:6px 12px;border-radius:8px;cursor:pointer";
+      del.onclick=function(){db.ref("requests/"+k).remove();};
+      d.appendChild(pub);d.appendChild(del);
+      box.appendChild(d);
+    });
+  });
+}
 // обновление ближайших рейсов раз в 30 секунд
-setInterval(function(){if(city==="mosh")renderNext();},30000);
+setInterval(function(){if(route)renderNext();},30000);
+
+  var footerEl=document.querySelector("footer");
+  var holdTimer=null;
+  document.addEventListener("keydown",function(e){
+    if(e.altKey && e.shiftKey && (e.key==="A"||e.key==="Ф"))openAdmin();
+  });
+        setTimeout(function(){renderAds();},3000);
+        var _sv=null;try{_sv=localStorage.getItem("ge_city")}catch(e){}
+if(_sv)pick(_sv);
 </script>
 </body>
 </html>
