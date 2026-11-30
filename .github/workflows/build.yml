@@ -33,7 +33,7 @@ jobs:
           KEY_PASS: ${{ secrets.KEY_PASSWORD }}
           ALIAS: ${{ secrets.KEY_ALIAS }}
         run: |
-          keytool -genkeypair -v -keystore release-key.jks \
+          keytool -genkeypair -v -keystore sign-key.jks \
             -keyalg RSA -keysize 2048 -validity 10000 -alias "$ALIAS" \
             -storepass "$KS_PASS" -keypass "$KEY_PASS" \
             -dname "CN=Mihail Ponkin, O=Zashchita-Teh, C=RU"
@@ -41,7 +41,7 @@ jobs:
           BT=$(ls -d $ANDROID_HOME/build-tools/* | tail -1)
           "$BT/zipalign" -f -p 4 "$APK" aligned.apk
           "$BT/apksigner" sign \
-            --ks release-key.jks \
+            --ks sign-key.jks \
             --ks-key-alias "$ALIAS" \
             --ks-pass pass:"$KS_PASS" \
             --key-pass pass:"$KEY_PASS" \
@@ -52,7 +52,7 @@ jobs:
         uses: actions/upload-artifact@v4
         with:
           name: release-key
-          path: release-key.jks
+          path: sign-key.jks
 
       - name: Release APK
         uses: softprops/action-gh-release@v2
