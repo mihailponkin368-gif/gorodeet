@@ -1,0 +1,17 @@
+name: Make release key
+on: workflow_dispatch
+jobs:
+  make-key:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Generate keystore
+        run: |
+          keytool -genkey -v -keystore release-key.jks \
+            -keyalg RSA -keysize 2048 -validity 10000 -alias gorodeet \
+            -storepass Sjdf2026Key -keypass 123456ss \
+            -dname "CN=Mihail Ponkin, O=Zashchita-Teh, C=RU"
+      - name: Save key as artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: release-key
+          path: release-key.jks
