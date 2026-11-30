@@ -15,20 +15,44 @@ jobs:
         with:
           gradle-version: '8.9'
 
+      - name: Check secrets
+        env:
+          KS_PASS: ${{ secrets.KEYSTORE_PASSWORD }}
+          KEY_PASS: ${{ secrets.KEY_PASSWORD }}
+          ALIAS: ${{ secrets.KEY_ALIAS }}
+        run: |
+          echo "Длина KEYSTORE_PASSWORD: ${#KS_PASS}"
+          echo "Длина KEY_PASSWORD: ${#KEY_PASS}"
+          echo "KEY_ALIAS: $ALIAS"
+
       - run: gradle assembleRelease
 
-      - name: Sign APK
+      - name: Make key and sign APK
+        env:
+          KS_PASS: ${{ secrets.KEYSTORE_PASSWORD }}
+          KEY_PASS: ${{ secrets.KEY_PASSWORD }}
+          ALIAS: ${{ secrets.KEY_ALIAS }}
         run: |
+          keytool -genkeypair -v -keystore release-key.jks \
+            -keyalg RSA -keysize 2048 -validity 10000 -alias "$ALIAS" \
+            -storepass "$KS_PASS" -keypass "$KEY_PASS" \
+            -dname "CN=Mihail Ponkin, O=Zashchita-Teh, C=RU"
           APK=$(ls app/build/outputs/apk/release/*.apk | head -1)
           BT=$(ls -d $ANDROID_HOME/build-tools/* | tail -1)
           "$BT/zipalign" -f -p 4 "$APK" aligned.apk
           "$BT/apksigner" sign \
             --ks release-key.jks \
-            --ks-key-alias ${{ secrets.KEY_ALIAS }} \
-            --ks-pass pass:${{ secrets.KEYSTORE_PASSWORD }} \
-            --key-pass pass:${{ secrets.KEY_PASSWORD }} \
+            --ks-key-alias "$ALIAS" \
+            --ks-pass pass:"$KS_PASS" \
+            --key-pass pass:"$KEY_PASS" \
             --out gorodeet-1.0.apk aligned.apk
           "$BT/apksigner" verify gorodeet-1.0.apk
+
+      - name: Save key for future updates
+        uses: actions/upload-artifact@v4
+        with:
+          name: release-key
+          path: release-key.jks
 
       - name: Release APK
         uses: softprops/action-gh-release@v2
