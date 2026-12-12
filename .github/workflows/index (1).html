@@ -90,7 +90,7 @@ footer{text-align:center;color:var(--mut);font-size:.78rem;margin-top:24px}
   </form>
   <div id="ads"></div>
 
-  <footer>Город едет · времена по таблицам Мошковского АТП (moshkovo-atp.nso.ru), обновлено 30.10.2026</footer>
+  <footer id="foot">Город едет · времена по таблицам Мошковского АТП (moshkovo-atp.nso.ru), обновлено 30.10.2026</footer>
 </div>
 
 </div>
@@ -344,6 +344,9 @@ function pick(c){
   document.getElementById("cityScreen").hidden=true;
   document.getElementById("appScreen").hidden=false;
   document.getElementById("cityName").textContent=(c==="mosh"?"р. п. Мошково":"г. Болотное");
+    document.getElementById("foot").textContent = c === "mosh"
+    ? "Город едет · времена по таблицам Мошковского АТП (moshkovo-atp.nso.ru), обновлено 30.10.2026"
+    : "Город едет · расписание по данным Болотнинского АТП — раздел в наполнении";
   var sel=document.getElementById("routeSel");sel.innerHTML="";
   if(c==="mosh"){
     R.forEach(function(r){var o=document.createElement("option");o.value=r.id;o.textContent=r.n;sel.appendChild(o);});
