@@ -736,16 +736,19 @@ function pick(c){
   try{localStorage.setItem("ge_city",c)}catch(e){}
   document.getElementById("cityScreen").hidden=true;
   document.getElementById("appScreen").hidden=false;
-  document.getElementById("cityName").textContent=(c==="mosh"?"р. п. Мошково":"г. Болотное");
+  document.getElementById("cityName").textContent=(c==="mosh"?"р.п. Мошково":c==="tog"?"г. Тогучин":"г. Болотное");
   var sel=document.getElementById("routeSel");sel.innerHTML="";
   if(c==="mosh"){
     R.forEach(function(r){var o=document.createElement("option");o.value=r.id;o.textContent=r.n;sel.appendChild(o);});
     route=R[0];fillStops();
+  }else if(c==="tog"){
+    T.forEach(function(r){var o=document.createElement("option");o.value=r.id;o.textContent=r.n;sel.appendChild(o);});
+    route=T[0];fillStops();
   }else{
     B.forEach(function(r){var o=document.createElement("option");o.value=r.id;o.textContent=r.n;sel.appendChild(o);});
     route=B[0];fillStops();
-}
-    render();
+  }
+  render();
   renderAds();
 }
 function back(){document.getElementById("appScreen").hidden=true;document.getElementById("cityScreen").hidden=false;}
