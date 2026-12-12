@@ -76,6 +76,9 @@ form.ad button{width:100%;background:var(--acc);border:none;color:#fff;padding:1
 .ad-item{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px;margin-bottom:8px;font-size:.9rem}
 footer{text-align:center;color:var(--mut);font-size:.78rem;margin-top:24px}
 .empty{color:var(--mut);padding:14px;font-size:.9rem;text-align:center}
+.wx{background:#23263a;border-radius:14px;padding:14px 16px;margin:12px 0;color:#e8eaf2;font-size:14px}
+.wx-now{display:flex;align-items:center;gap:12px;font-size:22px;font-weight:600;margin-bottom:8px}
+.wx-day{display:flex;justify-content:space-between;gap:8px;padding:5px 0;border-top:1px solid #2e3247;color:#c8ccdd}
 </style>
 <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-database-compat.js"></script>
@@ -100,6 +103,8 @@ var db=firebase.initializeApp({databaseURL:"https://gorodeet-default-rtdb.fireba
     <span class="city-name" id="cityName"></span>
   </div>
   <div class="banner"><b>Ваше объявление здесь</b><span>Заполните форму «Добавить рекламу» ниже</span></div>
+  <div id="wxBlock" class="wx" hidden></div>
+
 
   <div class="lbl">Маршрут</div>
   <select id="routeSel"></select>
@@ -733,7 +738,9 @@ var DN=["вс","пн","вт","ср","чт","пт","сб"];
 // ================== СОСТОЯНИЕ ==================
 var city=null,route=null,stop=null;
 function pick(c){
-  city=c;
+    city=c;
+  var wb=document.getElementById("wxBlock");if(wb)wb.hidden=(c!=="mosh");
+  try{localStorage.setItem("ge_city",c)}catch(e){}
   try{localStorage.setItem("ge_city",c)}catch(e){}
   document.getElementById("cityScreen").hidden=true;
   document.getElementById("appScreen").hidden=false;
@@ -752,6 +759,22 @@ function pick(c){
   render();
   renderAds();
 }
+        var WMO={0:"Ясно ☀️",1:"Преимущественно ясно 🌤️",2:"Переменная облачность ⛅",3:"Пасмурно ☁️",45:"Туман 🌫️",48:"Изморозь 🌫️",51:"Морось 🌦️",53:"Морось 🌦️",55:"Морось 🌧️",61:"Небольшой дождь 🌧️",63:"Дождь 🌧️",65:"Сильный дождь 🌧️",66:"Ледяной дождь 🌧️",67:"Ледяной дождь 🌧️",71:"Небольшой снег 🌨️",73:"Снег 🌨️",75:"Снегопад ❄️",77:"Снежные зёрна ❄️",80:"Ливень 🌦️",81:"Ливень 🌧️",82:"Сильный ливень ⛈️",85:"Снежный ливень 🌨️",86:"Снежный ливень 🌨️",95:"Гроза ⛈️",96:"Гроза с градом ⛈️",99:"Гроза с градом ⛈️"};
+function loadWx(){
+  var el=document.getElementById("wxBlock");if(!el)return;
+  fetch("https://api.open-meteo.com/v1/forecast?latitude=55.43&longitude=83.55&current=temperature_2m,weather_code&daily=weather_code,temperature_2m_max,temperature_2m_min&timezone=Asia%2FNovosibirsk&forecast_days=4")
+  .then(function(r){return r.json()})
+  .then(function(w){
+    var d=w.daily;
+    function wd(s){var D=["вс","пн","вт","ср","чт","пт","сб"];var x=new Date(s+"T12:00:00");return D[x.getDay()]}
+    var h='<div class="wx-now"><span>'+Math.round(w.current.temperature_2m)+"°</span><span>"+(WMO[w.current.weather_code]||"Погода")+"</span></div>";
+    for(var i=1;i<d.time.length;i++){
+      h+='<div class="wx-day"><span>'+(i===1?"Завтра":wd(d.time[i]))+"</span><span>"+(WMO[d.weather_code[i]]||"")+"</span><span>"+Math.round(d.temperature_2m_min[i])+"° … "+Math.round(d.temperature_2m_max[i])+"°</span></div>";
+    }
+    el.innerHTML=h;el.hidden=false;
+  }).catch(function(){});
+}
+loadWx();
 function back(){document.getElementById("appScreen").hidden=true;document.getElementById("cityScreen").hidden=false;}
 
 function fillStops(){
