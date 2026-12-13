@@ -102,8 +102,8 @@ var db=firebase.initializeApp({databaseURL:"https://gorodeet-default-rtdb.fireba
     <button class="btn-back" onclick="back()">← Сменить город</button>
     <span class="city-name" id="cityName"></span>
   </div>
-  <div class="banner" style="padding:0;overflow:hidden">
-  <img src="telekarta.jpeg" style="width:100%;height:auto;display:block" alt="Реклама">
+   <div class="banner" id="bannerBlock" style="padding:0;overflow:hidden" hidden>
+  <img src="8747.jpg" style="width:100%;height:auto;display:block" alt="Реклама">
 </div>
   <div id="wxBlock" class="wx" hidden></div>
 
@@ -742,6 +742,7 @@ var city=null,route=null,stop=null;
 function pick(c){
     city=c;
   var wb=document.getElementById("wxBlock");if(wb)wb.hidden=(c!=="mosh");
+  var bb=document.getElementById("bannerBlock");if(bb)bb.hidden=(c!=="mosh");
   try{localStorage.setItem("ge_city",c)}catch(e){}
   try{localStorage.setItem("ge_city",c)}catch(e){}
   document.getElementById("cityScreen").hidden=true;
