@@ -741,7 +741,7 @@ var DN=["вс","пн","вт","ср","чт","пт","сб"];
 var city=null,route=null,stop=null;
 function pick(c){
     city=c;
-  var wb=document.getElementById("wxBlock");if(wb)wb.hidden=(c!=="mosh");
+    loadWx(c);
   var bb=document.getElementById("bannerBlock");if(bb)bb.hidden=(c!=="mosh");
   try{localStorage.setItem("ge_city",c)}catch(e){}
   try{localStorage.setItem("ge_city",c)}catch(e){}
@@ -763,9 +763,11 @@ function pick(c){
   renderAds();
 }
         var WMO={0:"Ясно ☀️",1:"Преимущественно ясно 🌤️",2:"Переменная облачность ⛅",3:"Пасмурно ☁️",45:"Туман 🌫️",48:"Изморозь 🌫️",51:"Морось 🌦️",53:"Морось 🌦️",55:"Морось 🌧️",61:"Небольшой дождь 🌧️",63:"Дождь 🌧️",65:"Сильный дождь 🌧️",66:"Ледяной дождь 🌧️",67:"Ледяной дождь 🌧️",71:"Небольшой снег 🌨️",73:"Снег 🌨️",75:"Снегопад ❄️",77:"Снежные зёрна ❄️",80:"Ливень 🌦️",81:"Ливень 🌧️",82:"Сильный ливень ⛈️",85:"Снежный ливень 🌨️",86:"Снежный ливень 🌨️",95:"Гроза ⛈️",96:"Гроза с градом ⛈️",99:"Гроза с градом ⛈️"};
-function loadWx(){
+function loadWx(c){
   var el=document.getElementById("wxBlock");if(!el)return;
-  fetch("https://api.open-meteo.com/v1/forecast?latitude=55.43&longitude=83.55&current=temperature_2m,weather_code&daily=weather_code,temperature_2m_max,temperature_2m_min&timezone=Asia%2FNovosibirsk&forecast_days=4")
+  var CO={mosh:[55.43,83.55],bol:[55.67,84.40],tog:[55.80,84.02]};
+  var co=CO[c]||CO.mosh;
+  fetch("https://api.open-meteo.com/v1/forecast?latitude="+co[0]+"&longitude="+co[1]+"&current=temperature_2m,weather_code&daily=weather_code,temperature_2m_max,temperature_2m_min&timezone=Asia%2FNovosibirsk&forecast_days=4")
   .then(function(r){return r.json()})
   .then(function(w){
     var d=w.daily;
@@ -777,7 +779,6 @@ function loadWx(){
     el.innerHTML=h;el.hidden=false;
   }).catch(function(){});
 }
-loadWx();
 function back(){document.getElementById("appScreen").hidden=true;document.getElementById("cityScreen").hidden=false;}
 
 function fillStops(){
