@@ -121,7 +121,7 @@ var db=firebase.initializeApp({databaseURL:"https://gorodeet-default-rtdb.fireba
   <h3 class="sec">Ближайшие рейсы</h3>
   <div id="next"></div>
   <div class="legend">
-    <span><span class="dot dot-fwd"></span>Туда (из Мошково/Сокура)</span>
+  <span><span class="dot dot-fwd"></span><span id="legFwd">Туда</span></span>
     <span><span class="dot dot-rev"></span>Обратно</span>
   </div>
 
@@ -815,6 +815,7 @@ function pick(c){
   document.getElementById("cityScreen").hidden=true;
   document.getElementById("appScreen").hidden=false;
   document.getElementById("cityName").textContent=(c==="mosh"?"р.п. Мошково":c==="tog"?"г. Тогучин":c==="kolv"?"р.п. Колывань":"г. Болотное");
+  document.getElementById("legFwd").textContent=(c==="mosh"?"Туда (из Мошково/Сокура)":c==="bol"?"Туда (из Болотного)":c==="tog"?"Туда (из Тогучина)":"Туда (из Колывани)");
   var sel=document.getElementById("routeSel");sel.innerHTML="";
   if(c==="mosh"){
     R.forEach(function(r){var o=document.createElement("option");o.value=r.id;o.textContent=r.n;sel.appendChild(o);});
