@@ -105,6 +105,10 @@ var db=firebase.initializeApp({databaseURL:"https://gorodeet-default-rtdb.fireba
    <div class="banner" id="bannerBlock" style="padding:0;overflow:hidden" hidden>
   <img src="telekarta.jpg" style="width:100%;height:auto;display:block" alt="Реклама">
 </div>
+<div class="banner" id="adFree" hidden>
+  <b>Ваше объявление здесь</b>
+  <span>Заполните форму «Добавить рекламу» ниже</span>
+</div>
   <div id="wxBlock" class="wx" hidden></div>
 
 
@@ -742,7 +746,8 @@ var city=null,route=null,stop=null;
 function pick(c){
     city=c;
     loadWx(c);
-  var bb=document.getElementById("bannerBlock");if(bb)bb.hidden=(c!=="mosh");
+  var tk=document.getElementById("bannerBlock");if(tk)tk.hidden=(c!=="mosh");
+  var af=document.getElementById("adFree");if(af)af.hidden=(c==="mosh");
   try{localStorage.setItem("ge_city",c)}catch(e){}
   try{localStorage.setItem("ge_city",c)}catch(e){}
   document.getElementById("cityScreen").hidden=true;
