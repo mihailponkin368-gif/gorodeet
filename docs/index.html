@@ -971,9 +971,12 @@ function renderAds(){
       var t=(b.textContent||"").replace(/\s+/g," ");
       if(t.indexOf("Ваше объявление здесь")>-1&&t.indexOf("Заполните форму")>-1&&b.querySelectorAll("*").length<=4&&!b.querySelector("#ads"))bn=b;
     });
-    if(bn){
+       if(!window._adsHomeP){window._adsHomeP=box.parentNode;window._adsHomeN=box.nextSibling;}
+    if(bn&&!bn.hidden){
       bn.parentNode.insertBefore(box,bn);
       bn.style.display=keys.length?"none":"";
+    }else{
+      window._adsHomeP.insertBefore(box,window._adsHomeN);
     }
     if(!keys.length){box.innerHTML="<div class='empty'>Объявлений пока нет</div>";return;}
     keys.forEach(function(k){
