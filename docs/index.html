@@ -96,6 +96,7 @@ var db=firebase.initializeApp({databaseURL:"https://gorodeet-default-rtdb.fireba
   <div class="city-card" onclick="pick('bol')"><h2>г. Болотное</h2><p>Болотнинский район · городские и пригородные</p></div>
   <div class="city-card" onclick="pick('tog')"><h2>г. Тогучин</h2><p>Тогучинский район · пригородные и междугородние</p></div>
   <div class="city-card" onclick="pick('kolv')"><h2>р. п. Колывань</h2><p>Колыванский район · междугородние и внутрирайонные</p></div>
+  <div class="city-card" onclick="pick('msl')"><h2>р. п. Маслянино</h2><p>Маслянинский округ · междугородние и пригородные</p></div>
 </div>
 
 <div id="appScreen" hidden>
@@ -781,6 +782,51 @@ var K=[
  {d:"r",m:"ежд",t:{"Юрт-Акбалык":"15:30","р.п. Колывань (АС)":"16:10"}}],
  info:"Обратное время не расписано. Дни — уточняйте у АТП"}
 ];
+// ================== ДАННЫЕ: МАСЛЯНИНО (МУП «Маслянинскавтотранс», автостанция Маслянино) ==================
+var M=[
+{id:"576",n:"№576 — Маслянино — Новосибирск (ж/д вокзал)",s:["р.п. Маслянино (АС)","г. Новосибирск (ж/д вокзал)"],tr:[
+ {d:"f",m:"пн-сб",t:{"р.п. Маслянино (АС)":"04:30","г. Новосибирск (ж/д вокзал)":"07:50"}},
+ {d:"f",m:"ежд",t:{"р.п. Маслянино (АС)":"06:00","г. Новосибирск (ж/д вокзал)":"10:00"}},
+ {d:"f",m:"ежд",t:{"р.п. Маслянино (АС)":"06:40","г. Новосибирск (ж/д вокзал)":"10:20"}},
+ {d:"f",m:"ежд",t:{"р.п. Маслянино (АС)":"09:10","г. Новосибирск (ж/д вокзал)":"13:06"}},
+ {d:"f",m:"пн-пт, вс",t:{"р.п. Маслянино (АС)":"12:40","г. Новосибирск (ж/д вокзал)":"16:40"}},
+ {d:"f",m:"ежд",t:{"р.п. Маслянино (АС)":"15:00","г. Новосибирск (ж/д вокзал)":"18:50"}},
+ {d:"r",m:"кр. вс",t:{"г. Новосибирск (ж/д вокзал)":"08:45","р.п. Маслянино (АС)":"12:15"}},
+ {d:"r",m:"ежд",t:{"г. Новосибирск (ж/д вокзал)":"11:40","р.п. Маслянино (АС)":"15:20"}},
+ {d:"r",m:"ежд",t:{"г. Новосибирск (ж/д вокзал)":"12:40","р.п. Маслянино (АС)":"16:10"}},
+ {d:"r",m:"ежд",t:{"г. Новосибирск (ж/д вокзал)":"15:00","р.п. Маслянино (АС)":"18:30"}},
+ {d:"r",m:"ежд",t:{"г. Новосибирск (ж/д вокзал)":"17:30","р.п. Маслянино (АС)":"21:05"}}],
+ info:"В пути 3 ч 20 мин — 4 ч. Прибытие — автокасса «Ж/д вокзал» (у метро Площадь Гарина-Михайловского). Данные агрегаторов — сверяйте с АТП"},
+{id:"577",n:"№577 — Маслянино — Черепаново",s:["р.п. Маслянино (АС)","г. Черепаново"],tr:[
+ {d:"f",m:"ежд",t:{"р.п. Маслянино (АС)":"08:40"}},
+ {d:"f",m:"ежд",t:{"р.п. Маслянино (АС)":"16:40"}}],
+ info:"Время прибытия в Черепаново и обратные рейсы в открытых источниках не расписаны — уточняйте у АТП"},
+{id:"115",n:"№115 — Маслянино — Борково",s:["р.п. Маслянино (АС)","с. Борково"],tr:[
+ {d:"f",m:"пн-пт, вс",t:{"р.п. Маслянино (АС)":"06:00","с. Борково":"06:45"}},
+ {d:"f",m:"сб",t:{"р.п. Маслянино (АС)":"08:30","с. Борково":"09:15"}},
+ {d:"f",m:"ежд",t:{"р.п. Маслянино (АС)":"12:45","с. Борково":"13:35"}},
+ {d:"f",m:"пн-пт, вс",t:{"р.п. Маслянино (АС)":"17:00","с. Борково":"17:45"}}],
+ info:"Дни и время — сверяйте с автостанцией Маслянино (ул. Школьная, 3)"},
+{id:"114",n:"№114 — Маслянино — Березово",s:["р.п. Маслянино (АС)","с. Березово"],tr:[
+ {d:"f",m:"кр. сб",t:{"р.п. Маслянино (АС)":"09:00","с. Березово":"09:25"}},
+ {d:"f",m:"ежд",t:{"р.п. Маслянино (АС)":"17:00"}}],
+ info:"Обратные рейсы и вечернее прибытие не расписаны — уточняйте у АТП"},
+{id:"113",n:"№113 — Маслянино — Верх-Ики",s:["р.п. Маслянино (АС)","с. Верх-Ики"],tr:[
+ {d:"f",m:"ежд",t:{"р.п. Маслянино (АС)":"17:00"}}],
+ info:"Показан вечерний рейс. Полное расписание — уточняйте у АТП"},
+{id:"116",n:"№116 — Маслянино — Чудиново",s:["р.п. Маслянино (АС)","с. Чудиново"],tr:[
+ {d:"f",m:"ежд",t:{"р.п. Маслянино (АС)":"17:30"}}],
+ info:"Показан вечерний рейс. Полное расписание — уточняйте у АТП"},
+{id:"117",n:"№117 — Маслянино — Егорьевское",s:["р.п. Маслянино (АС)","с. Егорьевское"],tr:[
+ {d:"f",m:"ежд",t:{"р.п. Маслянино (АС)":"17:20"}}],
+ info:"Показан вечерний рейс. Полное расписание — уточняйте у АТП"},
+{id:"118",n:"№118 — Маслянино — Дресвянка",s:["р.п. Маслянино (АС)","с. Дресвянка"],tr:[
+ {d:"f",m:"ежд",t:{"р.п. Маслянино (АС)":"17:30"}}],
+ info:"Показан вечерний рейс. Полное расписание — уточняйте у АТП"},
+{id:"119",n:"№119 — Маслянино — Чупино",s:["р.п. Маслянино (АС)","с. Чупино"],tr:[
+ {d:"f",m:"ежд",t:{"р.п. Маслянино (АС)":"16:45"}}],
+ info:"Показан вечерний рейс. Полное расписание — уточняйте у АТП"}
+];
 // ================== ДНИ НЕДЕЛИ ==================
 var D={"пн":1,"вт":2,"ср":3,"чт":4,"пт":5,"сб":6,"вс":0};
 function parseDays(str){
@@ -814,8 +860,8 @@ function pick(c){
   try{localStorage.setItem("ge_city",c)}catch(e){}
   document.getElementById("cityScreen").hidden=true;
   document.getElementById("appScreen").hidden=false;
-  document.getElementById("cityName").textContent=(c==="mosh"?"р.п. Мошково":c==="tog"?"г. Тогучин":c==="kolv"?"р.п. Колывань":"г. Болотное");
-  document.getElementById("legFwd").textContent=(c==="mosh"?"Туда (из Мошково/Сокура)":c==="bol"?"Туда (из Болотного)":c==="tog"?"Туда (из Тогучина)":"Туда (из Колывани)");
+  document.getElementById("cityName").textContent=(c==="mosh"?"р.п. Мошково":c==="tog"?"г. Тогучин":c==="kolv"?"р.п. Колывань":c==="msl"?"р.п. Маслянино":"г. Болотное");
+  document.getElementById("legFwd").textContent=(c==="mosh"?"Туда (из Мошково/Сокура)":c==="bol"?"Туда (из Болотного)":c==="tog"?"Туда (из Тогучина)":c==="kolv"?"Туда (из Колывани)":"Туда (из Маслянино)");
   var sel=document.getElementById("routeSel");sel.innerHTML="";
   if(c==="mosh"){
     R.forEach(function(r){var o=document.createElement("option");o.value=r.id;o.textContent=r.n;sel.appendChild(o);});
@@ -823,6 +869,9 @@ function pick(c){
   }else if(c==="tog"){
     T.forEach(function(r){var o=document.createElement("option");o.value=r.id;o.textContent=r.n;sel.appendChild(o);});
     route=T[0];fillStops();
+ }else if(c==="msl"){
+    M.forEach(function(r){var o=document.createElement("option");o.value=r.id;o.textContent=r.n;sel.appendChild(o);});
+    route=M[0];fillStops();
  }else if(c==="kolv"){
     K.forEach(function(r){var o=document.createElement("option");o.value=r.id;o.textContent=r.n;sel.appendChild(o);});
     route=K[0];fillStops();
@@ -836,7 +885,7 @@ function pick(c){
         var WMO={0:"Ясно ☀️",1:"Преимущественно ясно 🌤️",2:"Переменная облачность ⛅",3:"Пасмурно ☁️",45:"Туман 🌫️",48:"Изморозь 🌫️",51:"Морось 🌦️",53:"Морось 🌦️",55:"Морось 🌧️",61:"Небольшой дождь 🌧️",63:"Дождь 🌧️",65:"Сильный дождь 🌧️",66:"Ледяной дождь 🌧️",67:"Ледяной дождь 🌧️",71:"Небольшой снег 🌨️",73:"Снег 🌨️",75:"Снегопад ❄️",77:"Снежные зёрна ❄️",80:"Ливень 🌦️",81:"Ливень 🌧️",82:"Сильный ливень ⛈️",85:"Снежный ливень 🌨️",86:"Снежный ливень 🌨️",95:"Гроза ⛈️",96:"Гроза с градом ⛈️",99:"Гроза с градом ⛈️"};
 function loadWx(c){
   var el=document.getElementById("wxBlock");if(!el)return;
-  var CO={mosh:[55.43,83.55],bol:[55.67,84.40],tog:[55.80,84.02],kolv:[55.42,82.87]};
+  var CO={mosh:[55.43,83.55],bol:[55.67,84.40],tog:[55.80,84.02],kolv:[55.42,82.87],msl:[55.57,83.68]};
   var co=CO[c]||CO.mosh;
   fetch("https://api.open-meteo.com/v1/forecast?latitude="+co[0]+"&longitude="+co[1]+"&current=temperature_2m,weather_code&daily=weather_code,temperature_2m_max,temperature_2m_min&timezone=Asia%2FNovosibirsk&forecast_days=4")
   .then(function(r){return r.json()})
@@ -860,7 +909,7 @@ function fillStops(){
 document.addEventListener("DOMContentLoaded",function(){
   var rs=document.getElementById("routeSel");
   rs.addEventListener("change",function(){
-       var ALL={mosh:R,bol:B,tog:T,kolv:K};
+       var ALL={mosh:R,bol:B,tog:T,kolv:K,msl:M};
   route=(ALL[city]||[]).filter(function(r){return r.id===rs.value;})[0];fillStops();renderSched();
   });
   var ss=document.getElementById("stopSel");
@@ -943,7 +992,7 @@ function addAd(e){
   e.preventDefault();
   var t=document.getElementById("adText").value.trim();
   if(!t && !confirm("Отправить заявку без текста (только картинка)?"))return;
-  var cityLabel=(city==="mosh"?"Мошково":city==="kolv"?"Колывань":"Болотное");
+  var cityLabel=(city==="mosh"?"Мошково":city==="kolv"?"Колывань":city==="msl"?"Маслянино":"Болотное");
   db.ref("requests").push({city:city,text:t,date:Date.now()});
   fetch("https://script.google.com/macros/s/AKfycbzw5nYN59b3QskYhRIR2SPUW73qerWpE0mbNFiW-HAGJ_WQfOeqd6KXNTulLFhENI1DXQ/exec",{
     method:"POST",
@@ -1011,7 +1060,7 @@ function showRequests(){
     keys.forEach(function(k){
       var r=reqs[k];
       var d=document.createElement("div");d.className="ad-item";
-      d.innerHTML="<b>"+(r.city==="mosh"?"Мошково":r.city==="kolv"?"Колывань":"Болотное")+"</b><br>"+r.text;
+      d.innerHTML="<b>"+(r.city==="mosh"?"Мошково":r.city==="kolv"?"Колывань":r.city==="msl"?"Маслянино":"Болотное")+"</b><br>"+r.text;
       var pub=document.createElement("button");
       pub.textContent="Опубликовать";pub.style.cssText="margin:8px 8px 0 0;background:#22c55e;border:none;color:#fff;padding:6px 12px;border-radius:8px;cursor:pointer";
       pub.onclick=function(){
@@ -1035,7 +1084,8 @@ setInterval(function(){if(route)renderNext();},30000);
 
   var footerEl=document.querySelector("footer");
         setInterval(function(){
-if(footerEl)footerEl.innerHTML="Город едет · "+(city==="bol"?"расписание по данным Болотнинского АТП":city==="tog"?"по данным администрации Тогучинского района (toguchin.nso.ru)":city==="kolv"?"по данным Колыванского АТП и администрации Колыванского района (kolivan.nso.ru)":"времена по таблицам Мошковского АТП (moshkovo-atp.nso.ru), обновлено 30.10.2026")+'<br><a href="https://disk.yandex.ru/i/lkpam7G3jBCf6A" style="color:#8b90a8;text-decoration:underline" target="_blank">Политика конфиденциальности</a>';
+if(footerEl)footerEl.innerHTML="Город едет · "+(city==="bol"?"расписание по данным Болотнинского АТП":city==="tog"?"по данным администрации Тогучинского района (toguchin.nso.ru)":city==="kolv"?"по данным Колыванского АТП и администрации Колыванского района (kolivan.nso.ru)":city==="msl"?"по данным МУП «Маслянинскавтотранс» и автостанции Маслянино":
+"времена по таблицам Мошковского АТП (moshkovo-atp.nso.ru), обновлено 30.10.2026")+'<br><a href="https://disk.yandex.ru/i/lkpam7G3jBCf6A" style="color:#8b90a8;text-decoration:underline" target="_blank">Политика конфиденциальности</a>';
 },1000);
   var holdTimer=null;
   document.addEventListener("keydown",function(e){
