@@ -63,6 +63,7 @@ h3.sec{margin:20px 0 8px;font-size:1.02rem}
 .dir-h{display:flex;align-items:center;gap:6px;margin:16px 0 8px;font-size:.95rem;font-weight:600}
 .dir-fwd{color:var(--fwd)}.dir-rev{color:var(--rev)}
 table{width:100%;border-collapse:collapse;background:var(--card);border-radius:12px;overflow:hidden;margin-bottom:6px}
+.tbl-wrap{width:100%;overflow-x:auto;-webkit-overflow-scrolling:touch}
 th,td{padding:9px 10px;text-align:left;border-bottom:1px solid var(--line);font-size:.88rem}
 th{background:var(--card2);color:var(--mut);font-weight:600;font-size:.8rem}
 td.time{font-weight:700;color:#7db3ff;white-space:nowrap}
@@ -1171,7 +1172,7 @@ function humanMin(m){
 function renderSched(){
   var box=document.getElementById("sched");box.innerHTML="";
   if(!route)return;
-  var info=route.info?"<div class='info-box'>"+route.info+"</div>":"";
+  var info=route.info?("<div class='info-box'>"+route.info.replace(/(сверяйте|уточняйте|уточните)[^.]*(\.|$)/gi,"").replace(/\s*[—,;]\s*$/,"").replace(/\s*Дни\s*$/,"").trim()+"</div>"):"";
   var f=route.tr.filter(function(t){return t.d==="f";});
   var r=route.tr.filter(function(t){return t.d==="r";});
   var html=info;
@@ -1180,25 +1181,42 @@ function renderSched(){
   box.innerHTML=html;
 }
 function dirTable(title,cls,dot,trips,allStops){
-  // только остановки, у которых есть времена хотя бы в одном рейсе этого направления
   var cols=allStops.filter(function(st){return trips.some(function(t){return t.t[st];});});
   var sorted=trips.slice().sort(function(a,b){
     var ka=a.t[allStops.filter(function(s){return a.t[s];})[0]];
     var kb=b.t[allStops.filter(function(s){return b.t[s];})[0]];
     return toMin(ka)-toMin(kb);
   });
-  var h="<div class='dir-h "+cls+"'><span class='dot "+dot+"'></span>"+title+"</div><table><tr>";
-  cols.forEach(function(st){h+="<th>"+st+"</th>";});
-  h+="<th>Режим</th></tr>";
-  sorted.forEach(function(t){
-    h+="<tr>";
-    cols.forEach(function(st){h+="<td class='time'>"+(t.t[st]||"—")+"</td>";});
-    h+="<td>"+(t.m||"ежедневно")+(t.no?"<br><span class='note-chip'>"+t.no+"</span>":"")+"</td></tr>";
-  });
-  h+="</table>";
+  var h="<div class='dir-h "+cls+"'><span class='dot "+dot+"'></span>"+title+"</div><div class='tbl-wrap'><table><tr>";
+  if(cols.length>sorted.length){
+    h+="<th>Остановка</th>";
+    sorted.forEach(function(t){
+      var fs=allStops.filter(function(s){return t.t[s];})[0];
+      h+="<th>"+t.t[fs]+"</th>";
+    });
+    h+="</tr>";
+    cols.forEach(function(st){
+      h+="<tr><td>"+st+"</td>";
+      sorted.forEach(function(t){h+="<td class='time'>"+(t.t[st]||"—")+"</td>";});
+      h+="</tr>";
+    });
+    h+="<tr><td>Режим</td>";
+    sorted.forEach(function(t){
+      h+="<td class='note'>"+(t.m||"ежд")+(t.no?"<br><span class='note-chip'>"+t.no+"</span>":"")+"</td>";
+    });
+    h+="</tr>";
+  }else{
+    cols.forEach(function(st){h+="<th>"+st+"</th>";});
+    h+="<th>Режим</th></tr>";
+    sorted.forEach(function(t){
+      h+="<tr>";
+      cols.forEach(function(st){h+="<td class='time'>"+(t.t[st]||"—")+"</td>";});
+      h+="<td>"+(t.m||"ежд")+(t.no?"<br><span class='note-chip'>"+t.no+"</span>":"")+"</td></tr>";
+    });
+  }
+  h+="</table></div>";
   return h;
 }
-
 // ================== РЕКЛАМА ==================
 function addAd(e){
   e.preventDefault();
