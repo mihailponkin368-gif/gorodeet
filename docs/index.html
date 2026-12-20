@@ -1581,25 +1581,9 @@ function dirTable(title,cls,dot,trips,allStops){
     var kb=b.t[allStops.filter(function(s){return b.t[s];})[0]];
     return toMin(ka)-toMin(kb);
   });
-  var h="<div class='dir-h "+cls+"'><span class='dot "+dot+"'></span>"+title+"</div><div class='tbl-wrap'><table><tr>";
-   if(true){
-    h+="<th>Остановка</th>";
-    sorted.forEach(function(t){
-      var fs=allStops.filter(function(s){return t.t[s];})[0];
-      h+="<th>"+t.t[fs]+"</th>";
-    });
-    h+="</tr>";
-    cols.forEach(function(st){
-      h+="<tr><td>"+st+"</td>";
-      sorted.forEach(function(t){h+="<td class='time'>"+(t.t[st]||"—")+"</td>";});
-      h+="</tr>";
-    });
-    h+="<tr><td>Режим</td>";
-    sorted.forEach(function(t){
-      h+="<td class='note'>"+(t.m||"ежд")+(t.no?"<br><span class='note-chip'>"+t.no+"</span>":"")+"</td>";
-    });
-    h+="</tr>";
-  }else{
+  var h="<div class='dir-h "+cls+"'><span class='dot "+dot+"'></span>"+title+"</div>";
+  if(cols.length<=4){
+    h+="<div class='tbl-wrap'><table><tr>";
     cols.forEach(function(st){h+="<th>"+st+"</th>";});
     h+="<th>Режим</th></tr>";
     sorted.forEach(function(t){
@@ -1607,8 +1591,15 @@ function dirTable(title,cls,dot,trips,allStops){
       cols.forEach(function(st){h+="<td class='time'>"+(t.t[st]||"—")+"</td>";});
       h+="<td>"+(t.m||"ежд")+(t.no?"<br><span class='note-chip'>"+t.no+"</span>":"")+"</td></tr>";
     });
+    h+="</table></div>";
+  }else{
+    sorted.forEach(function(t){
+      var dep=allStops.filter(function(s){return t.t[s];})[0];
+      h+="<div class='tbl-wrap'><table><tr><th>"+t.t[dep]+"</th><th>"+(t.m||"ежд")+(t.no?" — "+t.no:"")+"</th></tr>";
+      cols.forEach(function(st){ if(t.t[st]) h+="<tr><td>"+st+"</td><td class='time'>"+t.t[st]+"</td></tr>"; });
+      h+="</table></div>";
+    });
   }
-  h+="</table></div>";
   return h;
 }
 // ================== РЕКЛАМА ==================
