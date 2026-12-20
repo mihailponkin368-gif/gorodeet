@@ -1582,7 +1582,7 @@ function dirTable(title,cls,dot,trips,allStops){
     return toMin(ka)-toMin(kb);
   });
   var h="<div class='dir-h "+cls+"'><span class='dot "+dot+"'></span>"+title+"</div><div class='tbl-wrap'><table><tr>";
-   if(false){
+   if(true){
     h+="<th>Остановка</th>";
     sorted.forEach(function(t){
       var fs=allStops.filter(function(s){return t.t[s];})[0];
