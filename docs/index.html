@@ -34,33 +34,53 @@ var db=firebase.initializeApp({databaseURL:"https://gorodeet-default-rtdb.fireba
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Город едет</title>
-<script>
-(function(){
-  var st=document.createElement("style");
-  st.textContent=".ny-garland{position:fixed;top:0;left:0;right:0;height:26px;z-index:9998;pointer-events:none;display:flex;justify-content:space-around;align-items:flex-start}.ny-garland i{width:10px;height:14px;border-radius:50% 50% 60% 60%;animation:nyBlink 2.2s ease-in-out infinite}.ny-garland i:nth-child(3n+1){background:#ff5c5c;box-shadow:0 0 9px #ff5c5c}.ny-garland i:nth-child(3n+2){background:#ffd24a;box-shadow:0 0 9px #ffd24a}.ny-garland i:nth-child(3n){background:#4ade80;box-shadow:0 0 9px #4ade80}.ny-snow{position:fixed;inset:0;pointer-events:none;z-index:9999;overflow:hidden}.ny-flake{position:absolute;top:-20px;will-change:transform;animation:nySway ease-in-out infinite alternate}.ny-flake b{display:block;border-radius:50%;background:#fff;opacity:.85;box-shadow:0 0 4px rgba(255,255,255,.8);animation:nyFall linear infinite}@keyframes nyBlink{0%,100%{opacity:1}50%{opacity:.3}}@keyframes nyFall{0%{transform:translateY(-20px)}100%{transform:translateY(110vh)}}@keyframes nySway{0%{margin-left:-22px;transform:rotate(-25deg)}100%{margin-left:22px;transform:rotate(25deg)}}";
-  document.head.appendChild(st);
-  var d=new Date(),m=d.getMonth(),day=d.getDate();
-  if(!((m===11&&day>=15)||(m===0&&day<=14)))return;
-  var g=document.createElement("div");g.className="ny-garland";
-  for(var i=0;i<26;i++)g.appendChild(document.createElement("i"));
-  document.body.appendChild(g);
-  var s=document.createElement("div");s.className="ny-snow";
-  for(var j=0;j<45;j++){
-    var f=document.createElement("div");f.className="ny-flake";
-    var size=3+Math.random()*7;
-    var b=document.createElement("b");
-    b.style.width=size+"px";b.style.height=size+"px";
-    b.style.opacity=(0.4+Math.random()*0.55).toFixed(2);
-    b.style.animationDuration=(9+Math.random()*13).toFixed(1)+"s";
-    f.style.animationDuration=(2.5+Math.random()*3.5).toFixed(1)+"s";
-    f.style.animationDelay="-"+(Math.random()*10).toFixed(1)+"s";
-    b.style.animationDelay="-"+(Math.random()*20).toFixed(1)+"s";
-    f.style.left=(Math.random()*102-1)+"%";
-    f.appendChild(b);s.appendChild(f);
-  }
-  document.body.appendChild(s);
-})();
-</script>
+        <style>
+*{box-sizing:border-box}
+body{background:#131418;color:#e8eaf0;font-family:-apple-system,"Segoe UI",Roboto,Arial,sans-serif;margin:0;padding:14px 14px 30px}
+.wrap{max-width:640px;margin:0 auto}
+h1{font-size:30px;font-weight:700;color:#f2f3f7;margin:10px 0 4px}
+h2{margin:0}
+.lbl{color:#8a90a2;font-size:14px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;margin:14px 0 8px}
+.city-card{background:#1e2130;border:1px solid #2c3042;border-radius:16px;padding:16px 18px;margin:0 0 14px;cursor:pointer}
+.city-card h2{font-size:22px;font-weight:700;color:#f2f3f7;margin:0 0 6px}
+.city-card p{font-size:16px;color:#9aa0b4;margin:0;line-height:1.4}
+.city-card:active{background:#262a3d}
+.topbar{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:6px 0 14px}
+.btn-back{background:#23273a;color:#e8eaf0;border:1px solid #2c3042;border-radius:10px;padding:10px 14px;font-size:14px;cursor:pointer}
+.city-name{font-weight:700;font-size:18px;color:#f2f3f7}
+.banner{background:#1e2130;border:1px solid #2c3042;border-radius:16px;padding:14px 16px;margin:0 0 14px;display:flex;flex-direction:column;gap:4px;color:#9aa0b4;font-size:14px}
+select{width:100%;background:#1e2130;color:#e8eaf0;border:1px solid #2c3042;border-radius:10px;padding:12px;font-size:16px;margin:0 0 10px}
+.sec{font-size:18px;color:#f2f3f7;margin:20px 0 10px}
+.legend{display:flex;gap:18px;color:#9aa0b4;font-size:14px;margin:8px 0}
+.dot{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:6px}
+.dot-fwd{background:#4ade80}
+.dot-rev{background:#f87171}
+.trip{background:#1e2130;border:1px solid #2c3042;border-radius:14px;padding:12px 14px;margin:0 0 10px}
+.trip .t{font-size:20px;font-weight:700;color:#f2f3f7;display:flex;align-items:center}
+.trip .r{font-size:13px;color:#9aa0b4;margin-top:4px}
+.badge{display:inline-block;background:#2a2f44;color:#c6cad8;border-radius:8px;padding:2px 8px;font-size:12px;margin-left:6px}
+.b-fwd{background:#17311f;color:#7fe3a0}
+.b-rev{background:#341d1d;color:#f0a0a0}
+.empty{color:#8a90a2;font-size:15px;padding:12px 0}
+.info-box{background:#1e2130;border:1px solid #2c3042;border-radius:12px;padding:12px 14px;color:#9aa0b4;font-size:14px;line-height:1.4;margin:0 0 12px}
+.dir-h{font-weight:700;font-size:15px;margin:14px 0 8px;color:#f2f3f7}
+.dir-fwd{color:#7fe3a0}
+.dir-rev{color:#f0a0a0}
+.tbl-wrap{overflow-x:auto;margin:0 0 12px}
+.tbl-wrap table{border-collapse:collapse;width:100%;font-size:14px}
+.tbl-wrap th,.tbl-wrap td{border:1px solid #2c3042;padding:8px 10px;text-align:left;color:#c6cad8}
+.tbl-wrap th{background:#1a1d2b;color:#9aa0b4;font-weight:600}
+.time{white-space:nowrap;font-weight:600;color:#f2f3f7}
+.note-chip{display:inline-block;background:#2a2f44;color:#c6cad8;border-radius:8px;padding:1px 8px;font-size:11px}
+.ad{display:flex;gap:8px;margin:10px 0}
+.ad input{flex:1;background:#1e2130;color:#e8eaf0;border:1px solid #2c3042;border-radius:10px;padding:12px;font-size:15px;min-width:0}
+.ad button{background:#2f6fed;color:#fff;border:none;border-radius:10px;padding:12px 16px;font-size:15px;cursor:pointer;flex:none}
+.ad-item{background:#1e2130;border:1px solid #2c3042;border-radius:14px;padding:14px 16px;margin:0 0 12px;color:#e8eaf0;font-size:15px;line-height:1.4}
+.wx{background:#1e2130;border:1px solid #2c3042;border-radius:14px;padding:14px 16px;margin:0 0 14px;color:#c6cad8;font-size:15px}
+.wx-now{display:flex;align-items:baseline;gap:12px;font-size:22px;font-weight:700;color:#f2f3f7}
+.wx-day{display:flex;justify-content:space-between;gap:8px;padding:6px 0;border-top:1px solid #2c3042;font-size:14px}
+footer{color:#6f7590;font-size:13px;margin:26px 0 10px;line-height:1.5}
+</style>
 </head>
 <body>
 <div class="wrap">
@@ -1849,33 +1869,6 @@ if(footerEl)footerEl.innerHTML="Город едет · "+(city==="bol"?"расп
         setTimeout(function(){renderAds();},3000);
         var _sv=null;try{_sv=localStorage.getItem("ge_city")}catch(e){}
 if(_sv)pick(_sv);
-</script>
-<script>
-(function(){
-  var st=document.createElement("style");
-  st.textContent="@keyframes nyBlink{0%,100%{opacity:1}50%{opacity:.35}}@keyframes nyFall{0%{transform:translateY(-10px)}100%{transform:translateY(105vh)}}@keyframes nySway{0%{margin-left:-12px}100%{margin-left:12px}}.ny-garland{position:fixed;top:0;left:0;right:0;height:36px;z-index:9998;pointer-events:none;display:flex;justify-content:space-around;align-items:flex-start;border-bottom:1px solid rgba(255,255,255,.28);background:linear-gradient(rgba(10,20,35,.35),rgba(10,20,35,0))}.ny-garland i{width:8px;height:8px;border-radius:50%;margin-top:5px;flex:none}.ny-garland i::before{content:'';display:block;width:1px;height:5px;margin:0 auto 1px;background:rgba(255,255,255,.4)}.ny-garland i:nth-child(3n+1){background:#ff6b6b;box-shadow:0 0 7px 1px rgba(255,107,107,.8);animation:nyBlink 2.4s ease-in-out infinite}.ny-garland i:nth-child(3n+2){background:#ffd24a;box-shadow:0 0 7px 1px rgba(255,210,74,.8);animation:nyBlink 2.4s ease-in-out .4s infinite}.ny-garland i:nth-child(3n){background:#5ee38a;box-shadow:0 0 7px 1px rgba(94,227,138,.8);animation:nyBlink 2.4s ease-in-out .8s infinite}.ny-garland i:nth-child(odd){margin-top:11px}.ny-snow{position:fixed;inset:0;pointer-events:none;z-index:9999;overflow:hidden}.ny-flake{position:absolute;top:-8px;animation:nySway ease-in-out infinite alternate;will-change:margin-left}.ny-flake b{display:block;border-radius:50%;background:#eef6ff;box-shadow:0 0 2px rgba(238,246,255,.6);animation:nyFall linear infinite}";
-  document.head.appendChild(st);
-  var d=new Date(),m=d.getMonth(),day=d.getDate();
-  if(!((m===11&&day>=15)||(m===0&&day<=14)))return;
-  var g=document.createElement("div");g.className="ny-garland";
-  for(var i=0;i<40;i++)g.appendChild(document.createElement("i"));
-  document.body.appendChild(g);
-  var s=document.createElement("div");s.className="ny-snow";
-  for(var j=0;j<70;j++){
-    var f=document.createElement("div");f.className="ny-flake";
-    var size=1.5+Math.random()*3;
-    var b=document.createElement("b");
-    b.style.width=size.toFixed(1)+"px";b.style.height=size.toFixed(1)+"px";
-    b.style.opacity=(0.45+Math.random()*0.45).toFixed(2);
-    b.style.animationDuration=(10+Math.random()*12).toFixed(1)+"s";
-    b.style.animationDelay="-"+(Math.random()*20).toFixed(1)+"s";
-    f.style.animationDuration=(3+Math.random()*3).toFixed(1)+"s";
-    f.style.animationDelay="-"+(Math.random()*6).toFixed(1)+"s";
-    f.style.left=(Math.random()*100).toFixed(1)+"%";
-    f.appendChild(b);s.appendChild(f);
-  }
-  document.body.appendChild(s);
-})();
 </script>
 </body>
 </html>
