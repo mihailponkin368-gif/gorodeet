@@ -1870,5 +1870,34 @@ if(footerEl)footerEl.innerHTML="Город едет · "+(city==="bol"?"расп
         var _sv=null;try{_sv=localStorage.getItem("ge_city")}catch(e){}
 if(_sv)pick(_sv);
 </script>
+<script>
+(function(){
+  var st=document.createElement("style");
+  st.textContent="@keyframes nyBlink{0%,100%{opacity:1}50%{opacity:.3}}@keyframes nyFall{0%{transform:translateY(-20px)}100%{transform:translateY(110vh)}}@keyframes nySway{0%{margin-left:-10px}100%{margin-left:10px}}.ny-garland{position:fixed;top:0;left:0;right:0;height:26px;z-index:9998;pointer-events:none;display:flex;justify-content:space-around;align-items:flex-start}.ny-garland i{width:10px;height:14px;border-radius:50% 50% 60% 60%;animation:nyBlink 2.2s ease-in-out infinite}.ny-garland i:nth-child(3n+1){background:#ff5c5c;box-shadow:0 0 9px #ff5c5c}.ny-garland i:nth-child(3n+2){background:#ffd24a;box-shadow:0 0 9px #ffd24a}.ny-garland i:nth-child(3n){background:#4ade80;box-shadow:0 0 9px #4ade80}.ny-snow{position:fixed;inset:0;pointer-events:none;z-index:9999;overflow:hidden}.ny-flake{position:absolute;top:-20px;animation:nySway ease-in-out infinite alternate}.ny-flake b{display:block;border-radius:50%;background:#fff;opacity:.85;box-shadow:0 0 4px rgba(255,255,255,.8);animation:nyFall linear infinite}";
+  document.head.appendChild(st);
+  var d=new Date(),m=d.getMonth(),day=d.getDate();
+  if(!((m===11&&day>=15)||(m===0&&day<=14)))return;
+  var g=document.createElement("div");g.className="ny-garland";
+  for(var i=0;i<26;i++)g.appendChild(document.createElement("i"));
+  document.body.appendChild(g);
+  var s=document.createElement("div");s.className="ny-snow";
+  for(var j=0;j<50;j++){
+    var f=document.createElement("div");f.className="ny-flake";
+    var side=Math.random()<0.5;
+    var left=side?Math.random()*12:88+Math.random()*12;
+    var size=3+Math.random()*7;
+    var b=document.createElement("b");
+    b.style.width=size+"px";b.style.height=size+"px";
+    b.style.opacity=(0.4+Math.random()*0.55).toFixed(2);
+    b.style.animationDuration=(9+Math.random()*13).toFixed(1)+"s";
+    b.style.animationDelay="-"+(Math.random()*20).toFixed(1)+"s";
+    f.style.animationDuration=(2.5+Math.random()*3.5).toFixed(1)+"s";
+    f.style.animationDelay="-"+(Math.random()*10).toFixed(1)+"s";
+    f.style.left=left.toFixed(1)+"%";
+    f.appendChild(b);s.appendChild(f);
+  }
+  document.body.appendChild(s);
+})();
+</script>
 </body>
 </html>
