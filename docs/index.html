@@ -1852,23 +1852,26 @@ if(_sv)pick(_sv);
 </script>
 <script>
 (function(){
+  var st=document.createElement("style");
+  st.textContent="@keyframes nyBlink{0%,100%{opacity:1}50%{opacity:.35}}@keyframes nyFall{0%{transform:translateY(-10px)}100%{transform:translateY(105vh)}}@keyframes nySway{0%{margin-left:-12px}100%{margin-left:12px}}.ny-garland{position:fixed;top:0;left:0;right:0;height:36px;z-index:9998;pointer-events:none;display:flex;justify-content:space-around;align-items:flex-start;border-bottom:1px solid rgba(255,255,255,.28);background:linear-gradient(rgba(10,20,35,.35),rgba(10,20,35,0))}.ny-garland i{width:8px;height:8px;border-radius:50%;margin-top:5px;flex:none}.ny-garland i::before{content:'';display:block;width:1px;height:5px;margin:0 auto 1px;background:rgba(255,255,255,.4)}.ny-garland i:nth-child(3n+1){background:#ff6b6b;box-shadow:0 0 7px 1px rgba(255,107,107,.8);animation:nyBlink 2.4s ease-in-out infinite}.ny-garland i:nth-child(3n+2){background:#ffd24a;box-shadow:0 0 7px 1px rgba(255,210,74,.8);animation:nyBlink 2.4s ease-in-out .4s infinite}.ny-garland i:nth-child(3n){background:#5ee38a;box-shadow:0 0 7px 1px rgba(94,227,138,.8);animation:nyBlink 2.4s ease-in-out .8s infinite}.ny-garland i:nth-child(odd){margin-top:11px}.ny-snow{position:fixed;inset:0;pointer-events:none;z-index:9999;overflow:hidden}.ny-flake{position:absolute;top:-8px;animation:nySway ease-in-out infinite alternate;will-change:margin-left}.ny-flake b{display:block;border-radius:50%;background:#eef6ff;box-shadow:0 0 2px rgba(238,246,255,.6);animation:nyFall linear infinite}";
+  document.head.appendChild(st);
   var d=new Date(),m=d.getMonth(),day=d.getDate();
-  if(!((m===11&&day>=15)||(m===0&&day<=14)))return; /* работает с 15 дек по 14 янв */
+  if(!((m===11&&day>=15)||(m===0&&day<=14)))return;
   var g=document.createElement("div");g.className="ny-garland";
-  for(var i=0;i<26;i++)g.appendChild(document.createElement("i"));
+  for(var i=0;i<40;i++)g.appendChild(document.createElement("i"));
   document.body.appendChild(g);
   var s=document.createElement("div");s.className="ny-snow";
-  for(var j=0;j<45;j++){
+  for(var j=0;j<70;j++){
     var f=document.createElement("div");f.className="ny-flake";
-    var size=3+Math.random()*7;
+    var size=1.5+Math.random()*3;
     var b=document.createElement("b");
-    b.style.width=size+"px";b.style.height=size+"px";
-    b.style.opacity=(0.4+Math.random()*0.55).toFixed(2);
-    b.style.animationDuration=(9+Math.random()*13).toFixed(1)+"s";
-    f.style.animationDuration=(2.5+Math.random()*3.5).toFixed(1)+"s";
-    f.style.animationDelay="-"+(Math.random()*10).toFixed(1)+"s";
+    b.style.width=size.toFixed(1)+"px";b.style.height=size.toFixed(1)+"px";
+    b.style.opacity=(0.45+Math.random()*0.45).toFixed(2);
+    b.style.animationDuration=(10+Math.random()*12).toFixed(1)+"s";
     b.style.animationDelay="-"+(Math.random()*20).toFixed(1)+"s";
-    f.style.left=(Math.random()*102-1)+"%";
+    f.style.animationDuration=(3+Math.random()*3).toFixed(1)+"s";
+    f.style.animationDelay="-"+(Math.random()*6).toFixed(1)+"s";
+    f.style.left=(Math.random()*100).toFixed(1)+"%";
     f.appendChild(b);s.appendChild(f);
   }
   document.body.appendChild(s);
