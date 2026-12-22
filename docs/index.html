@@ -1620,8 +1620,13 @@ function showFare(){
   var f=(FARES[city]||{})[rs.value];
   if(!f){el.hidden=true;return;}
   var st=ss.value,txt=null;
-  if(st===f.from)txt="Стоимость проезда: 42 ₽ (в границах поселения)";
-  else if(f.p[st]!==undefined)txt="Стоимость проезда: "+f.p[st]+" ₽ ("+f.from+" → "+st+")";
+  if(f.p[st]!==undefined){
+    txt="Стоимость проезда: "+f.p[st]+" ₽ ("+f.from+" → "+st+")";
+  }else if(st===f.from){
+    var last=null;
+    if(route&&route.s)for(var i=route.s.length-1;i>=0;i--){if(f.p[route.s[i]]){last=route.s[i];break;}}
+    if(last)txt="Стоимость проезда до "+last+": "+f.p[last]+" ₽";
+  }
   if(txt){el.textContent=txt;el.hidden=false;}else el.hidden=true;
 }
 setInterval(showFare,700);
