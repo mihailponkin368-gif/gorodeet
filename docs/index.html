@@ -98,6 +98,7 @@ footer{color:#6f7590;font-size:13px;margin:26px 0 10px;line-height:1.5}
 <div class="city-card" onclick="pick('suz')"><h2>р. п. Сузун</h2><p>Сузунский район · городские, пригородные и междугородние</p></div>
 <div class="city-card" onclick="pick('tog')"><h2>г. Тогучин</h2><p>Тогучинский район · пригородные и междугородние</p></div>
 <div class="city-card" onclick="pick('cher')"><h2>г. Черепаново</h2><p>Черепановский район · городские и пригородные</p></div>
+<div class="city-card" onclick="pick('chu')"><h2>г. Чулым</h2><p>Чулымский район · городские и пригородные</p></div>
 </div>
 
 <div id="appScreen" hidden>
@@ -1582,8 +1583,45 @@ tr:[
 {d:"r",m:"ежд",v:["11:30"]},
 {d:"r",m:"ежд",v:["15:30"]}]}
 ];
+// ================== ДАННЫЕ: ЧУЛЫМ (администрация Чулымского района, chulym-r.nso.ru) ==================
+var CHU=[
+{id:"1",n:"№1 — Депо — Урожайная",s:["Депо","Урожайная"],tr:[
+ {d:"f",m:"пн-пт",t:{"Депо":"07:00","Урожайная":"07:20"}},
+ {d:"f",m:"пн-пт",t:{"Депо":"11:00","Урожайная":"11:20"}},
+ {d:"f",m:"пн-пт",t:{"Депо":"14:00","Урожайная":"14:20"}},
+ {d:"f",m:"пн-пт",t:{"Депо":"17:30","Урожайная":"17:50"}},
+ {d:"r",m:"пн-пт",t:{"Урожайная":"07:25","Депо":"07:45"}},
+ {d:"r",m:"пн-пт",t:{"Урожайная":"11:25","Депо":"11:45"}},
+ {d:"r",m:"пн-пт",t:{"Урожайная":"14:25","Депо":"14:45"}},
+ {d:"r",m:"пн-пт",t:{"Урожайная":"17:55","Депо":"18:15"}}],
+ info:"Городской маршрут Чулыма"},
+{id:"2",n:"№2 — Депо — Вокзал (кольцевой)",s:["Депо","Вокзал","Депо (повт.)"],tr:[
+ {d:"f",m:"пн-пт",t:{"Депо":"06:30","Вокзал":"06:40","Депо (повт.)":"06:55"}},
+ {d:"f",m:"пн-пт",t:{"Депо":"12:00","Вокзал":"12:10","Депо (повт.)":"12:25"}},
+ {d:"f",m:"пн-пт",t:{"Депо":"16:00","Вокзал":"16:10","Депо (повт.)":"16:25"}}],
+ info:"Городской кольцевой маршрут Чулыма"},
+{id:"215",n:"№215 — Чулым — Ужанино",s:["Чулым (АС)","с. Ужанино"],tr:[
+ {d:"f",m:"пн-сб",t:{"Чулым (АС)":"07:00","с. Ужанино":"07:40"}},
+ {d:"f",m:"пн-сб",t:{"Чулым (АС)":"12:30","с. Ужанино":"13:10"}},
+ {d:"r",m:"пн-сб",t:{"с. Ужанино":"08:00","Чулым (АС)":"08:40"}},
+ {d:"r",m:"пн-сб",t:{"с. Ужанино":"13:30","Чулым (АС)":"14:10"}}],
+ info:"Пригородный маршрут"},
+{id:"216",n:"№216 — Чулым — Серебряково — Кабинетное",s:["Чулым (АС)","с. Серебряково","с. Кабинетное"],tr:[
+ {d:"f",m:"вт,чт,сб",t:{"Чулым (АС)":"08:00","с. Серебряково":"08:30","с. Кабинетное":"09:00"}},
+ {d:"f",m:"вт,чт,сб",t:{"Чулым (АС)":"15:00","с. Серебряково":"15:30","с. Кабинетное":"16:00"}},
+ {d:"r",m:"вт,чт,сб",t:{"с. Кабинетное":"09:10","с. Серебряково":"09:40","Чулым (АС)":"10:10"}},
+ {d:"r",m:"вт,чт,сб",t:{"с. Кабинетное":"16:10","с. Серебряково":"16:40","Чулым (АС)":"17:10"}}],
+ info:"Пригородный маршрут"},
+{id:"222",n:"№222 — Чулым — Иткуль",s:["Чулым (АС)","с. Иткуль"],tr:[
+ {d:"f",m:"пн,ср,пт",t:{"Чулым (АС)":"07:30","с. Иткуль":"08:10"}},
+ {d:"f",m:"пн,ср,пт",t:{"Чулым (АС)":"14:30","с. Иткуль":"15:10"}},
+ {d:"r",m:"пн,ср,пт",t:{"с. Иткуль":"08:20","Чулым (АС)":"09:00"}},
+ {d:"r",m:"пн,ср,пт",t:{"с. Иткуль":"15:20","Чулым (АС)":"16:00"}}],
+ info:"Пригородный маршрут"}
+];
 prep(OR);
 prep(SU);
+prep(CHU);
 // Тарифы Мошковского АТП (пост. №2015-па от 22.12.2025, с 24.12.2025)
 var FARES={
 mosh:{
@@ -1663,8 +1701,8 @@ function pick(c){
   try{localStorage.setItem("ge_city",c)}catch(e){}
   document.getElementById("cityScreen").hidden=true;
   document.getElementById("appScreen").hidden=false;
-  document.getElementById("cityName").textContent=(c==="mosh"?"р.п. Мошково":c==="tog"?"г. Тогучин":c==="kolv"?"р.п. Колывань":c==="msl"?"р.п. Маслянино":c==="koc"?"р.п. Коченёво":c==="cher"?"г. Черепаново":c==="ord"?"р.п. Ордынское":c==="suz"?"р.п. Сузун":"г. Болотное");
-  document.getElementById("legFwd").textContent=(c==="mosh"?"Туда (из Мошково/Сокура)":c==="bol"?"Туда (из Болотного)":c==="tog"?"Туда (из Тогучина)":c==="kolv"?"Туда (из Колывани)":c==="koc"?"Туда (из Коченёво)":c==="cher"?"Туда (из Черепаново)":c==="ord"?"Туда (из Ордынского)":c==="suz"?"Туда (из Сузуна)":"Туда (из Маслянино)");
+  document.getElementById("cityName").textContent=(c==="mosh"?"р.п. Мошково":c==="tog"?"г. Тогучин":c==="kolv"?"р.п. Колывань":c==="msl"?"р.п. Маслянино":c==="koc"?"р.п. Коченёво":c==="cher"?"г. Черепаново":c==="ord"?"р.п. Ордынское":c==="suz"?"р.п. Сузун":c==="chu"?"г. Чулым":"г. Болотное");
+  document.getElementById("legFwd").textContent=(c==="mosh"?"Туда (из Мошково/Сокура)":c==="bol"?"Туда (из Болотного)":c==="tog"?"Туда (из Тогучина)":c==="kolv"?"Туда (из Колывани)":c==="koc"?"Туда (из Коченёво)":c==="cher"?"Туда (из Черепаново)":c==="ord"?"Туда (из Ордынского)":c==="suz"?"Туда (из Сузуна)":c==="chu"?"Туда (из Чулыма)":"Туда (из Маслянино)");
   var sel=document.getElementById("routeSel");sel.innerHTML="";
   if(c==="mosh"){
     R.forEach(function(r){var o=document.createElement("option");o.value=r.id;o.textContent=r.n;sel.appendChild(o);});
@@ -1690,6 +1728,9 @@ function pick(c){
 }else if(c==="ord"){
     OR.forEach(function(r){var o=document.createElement("option");o.value=r.id;o.textContent=r.n;sel.appendChild(o);});
     route=OR[0];fillStops();
+}else if(c==="chu"){
+    CHU.forEach(function(r){var o=document.createElement("option");o.value=r.id;o.textContent=r.n;sel.appendChild(o);});
+    route=CHU[0];fillStops();
   }else{
     B.forEach(function(r){var o=document.createElement("option");o.value=r.id;o.textContent=r.n;sel.appendChild(o);});
     route=B[0];fillStops();
@@ -1700,7 +1741,7 @@ function pick(c){
         var WMO={0:"Ясно ☀️",1:"Преимущественно ясно 🌤️",2:"Переменная облачность ⛅",3:"Пасмурно ☁️",45:"Туман 🌫️",48:"Изморозь 🌫️",51:"Морось 🌦️",53:"Морось 🌦️",55:"Морось 🌧️",61:"Небольшой дождь 🌧️",63:"Дождь 🌧️",65:"Сильный дождь 🌧️",66:"Ледяной дождь 🌧️",67:"Ледяной дождь 🌧️",71:"Небольшой снег 🌨️",73:"Снег 🌨️",75:"Снегопад ❄️",77:"Снежные зёрна ❄️",80:"Ливень 🌦️",81:"Ливень 🌧️",82:"Сильный ливень ⛈️",85:"Снежный ливень 🌨️",86:"Снежный ливень 🌨️",95:"Гроза ⛈️",96:"Гроза с градом ⛈️",99:"Гроза с градом ⛈️"};
 function loadWx(c){
   var el=document.getElementById("wxBlock");if(!el)return;
-  var CO={mosh:[55.43,83.55],bol:[55.67,84.40],tog:[55.80,84.02],kolv:[55.42,82.87],msl:[55.57,83.68],koc:[55.29,82.92],cher:[54.22,83.34],suz:[53.85,82.92],ord:[54.98,79.42]};
+  var CO={mosh:[55.43,83.55],bol:[55.67,84.40],tog:[55.80,84.02],kolv:[55.42,82.87],msl:[55.57,83.68],koc:[55.29,82.92],cher:[54.22,83.34],suz:[53.85,82.92],ord:[54.98,79.42],chu:[55.55,80.95]};
   var co=CO[c]||CO.mosh;
   fetch("https://api.open-meteo.com/v1/forecast?latitude="+co[0]+"&longitude="+co[1]+"&current=temperature_2m,weather_code&daily=weather_code,temperature_2m_max,temperature_2m_min&timezone=Asia%2FNovosibirsk&forecast_days=4")
   .then(function(r){return r.json()})
@@ -1724,7 +1765,7 @@ function fillStops(){
 document.addEventListener("DOMContentLoaded",function(){
   var rs=document.getElementById("routeSel");
   rs.addEventListener("change",function(){
-  var ALL={mosh:R,bol:B,tog:T,kolv:K,msl:M,koc:KO,cher:CH,suz:SU,ord:OR};
+  var ALL={mosh:R,bol:B,tog:T,kolv:K,msl:M,koc:KO,cher:CH,suz:SU,ord:OR,chu:CHU};
   route=(ALL[city]||[]).filter(function(r){return r.id===rs.value;})[0];fillStops();renderSched();
   });
   var ss=document.getElementById("stopSel");
@@ -1815,7 +1856,7 @@ function addAd(e){
   e.preventDefault();
   var t=document.getElementById("adText").value.trim();
   if(!t && !confirm("Отправить заявку без текста (только картинка)?"))return;
-  var cityLabel=(city==="mosh"?"Мошково":city==="kolv"?"Колывань":city==="msl"?"Маслянино":city==="koc"?"Коченёво":city==="cher"?"Черепаново":city==="ord"?"Ордынское":city==="suz"?"Сузун":"Болотное");
+  var cityLabel=(city==="chu"?"Чулым": city==="mosh"?"Мошково":city==="kolv"?"Колывань":city==="msl"?"Маслянино":city==="koc"?"Коченёво":city==="cher"?"Черепаново":city==="ord"?"Ордынское":city==="suz"?"Сузун":"Болотное");
   db.ref("requests").push({city:city,text:t,date:Date.now()});
   fetch("https://script.google.com/macros/s/AKfycbzw5nYN59b3QskYhRIR2SPUW73qerWpE0mbNFiW-HAGJ_WQfOeqd6KXNTulLFhENI1DXQ/exec",{
     method:"POST",
@@ -1883,7 +1924,7 @@ function showRequests(){
     keys.forEach(function(k){
       var r=reqs[k];
       var d=document.createElement("div");d.className="ad-item";
-      d.innerHTML="<b>"+(r.city==="mosh"?"Мошково":r.city==="kolv"?"Колывань":r.city==="msl"?"Маслянино":r.city==="koc"?"Коченёво":r.city==="cher"?"Черепаново":r.city==="ord"?"Ордынское":r.city==="suz"?"Сузун":"Болотное")+"</b><br>"+r.text;
+      d.innerHTML="<b>"+(r.city==="chu"?"Чулым":r.city==="mosh"?"Мошково":r.city==="kolv"?"Колывань":r.city==="msl"?"Маслянино":r.city==="koc"?"Коченёво":r.city==="cher"?"Черепаново":r.city==="ord"?"Ордынское":r.city==="suz"?"Сузун":"Болотное")+"</b><br>"+r.text;
       var pub=document.createElement("button");
       pub.textContent="Опубликовать";pub.style.cssText="margin:8px 8px 0 0;background:#22c55e;border:none;color:#fff;padding:6px 12px;border-radius:8px;cursor:pointer";
       pub.onclick=function(){
@@ -1907,7 +1948,7 @@ setInterval(function(){if(route)renderNext();},30000);
 
   var footerEl=document.querySelector("footer");
         setInterval(function(){
-if(footerEl)footerEl.innerHTML="Город едет · "+(city==="bol"?"расписание по данным Болотнинского АТП":city==="tog"?"по данным администрации Тогучинского района (toguchin.nso.ru)":city==="kolv"?"по данным Колыванского АТП и администрации Колыванского района (kolivan.nso.ru)":city==="msl"?"по данным МУП «Маслянинскавтотранс» и автостанции Маслянино":city==="koc"?"по данным Коченёвского АТП":city==="cher"?"по данным Черепановского ПАТП":city==="ord"?"по данным администрации Ордынского района (ordynsk.nso.ru)":city==="suz"?"по данным МУП «Сузунское ПАТП» и минтранса НСО":
+if(footerEl)footerEl.innerHTML="Город едет · "+(city==="bol"?"расписание по данным Болотнинского АТП":city==="tog"?"по данным администрации Тогучинского района (toguchin.nso.ru)":city==="kolv"?"по данным Колыванского АТП и администрации Колыванского района (kolivan.nso.ru)":city==="msl"?"по данным МУП «Маслянинскавтотранс» и автостанции Маслянино":city==="koc"?"по данным Коченёвского АТП":city==="cher"?"по данным Черепановского ПАТП":city==="ord"?"по данным администрации Ордынского района (ordynsk.nso.ru)":c==="chu"?"по данным администрации Чулымского района (chulym-r.nso.ru)":city==="suz"?"по данным МУП «Сузунское ПАТП» и минтранса НСО":
 "времена по таблицам Мошковского АТП (moshkovo-atp.nso.ru), обновлено 30.10.2026")+'<br><a href="https://disk.yandex.ru/i/lkpam7G3jBCf6A" style="color:#8b90a8;text-decoration:underline" target="_blank">Политика конфиденциальности</a>';
 },1000);
   var holdTimer=null;
