@@ -2110,7 +2110,7 @@ function addAd(e){
   e.preventDefault();
   var t=document.getElementById("adText").value.trim();
   if(!t && !confirm("Отправить заявку без текста (только картинка)?"))return;
-  var cityLabel=(city==="chu"?"Чулым": city==="mosh"?"Мошково":city==="kolv"?"Колывань":city==="msl"?"Маслянино":city==="koc"?"Коченёво":city==="cher"?"Черепаново":city==="ord"?"Ордынское":city==="suz"?"Сузун":city==="kar"?"Каргат":"Болотное"
+  var cityLabel=(city==="chu"?"Чулым": city==="mosh"?"Мошково":city==="kolv"?"Колывань":city==="msl"?"Маслянино":city==="koc"?"Коченёво":city==="cher"?"Черепаново":city==="ord"?"Ордынское":city==="suz"?"Сузун":city==="kar"?"Каргат":"Болотное");
   fetch("https://script.google.com/macros/s/AKfycbzw5nYN59b3QskYhRIR2SPUW73qerWpE0mbNFiW-HAGJ_WQfOeqd6KXNTulLFhENI1DXQ/exec",{
     method:"POST",
     headers:{"Content-Type":"text/plain;charset=utf-8"},
