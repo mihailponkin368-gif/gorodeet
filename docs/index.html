@@ -2348,7 +2348,7 @@ function humanMin(m){
 function renderSched(){
   var box=document.getElementById("sched");box.innerHTML="";
   if(!route)return;
-  var info=route.info?("<div class='info-box'>"+route.info.replace(/(сверяйте|уточняйте|уточните)[^.]*(\.|$)/gi,"").replace(/\s*[—,;]\s*$/,"").replace(/\s*Дни\s*$/,"").trim()+"</div>"):"";
+  var info=false?("<div class='info-box'>"+route.info.replace(/(сверяйте|уточняйте|уточните)[^.]*(\.|$)/gi,"").replace(/\s*[—,;]\s*$/,"").replace(/\s*Дни\s*$/,"").trim()+"</div>"):"";
   var f=route.tr.filter(function(t){return t.d==="f";});
   var r=route.tr.filter(function(t){return t.d==="r";});
   var html=info;
