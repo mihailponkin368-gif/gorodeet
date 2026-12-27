@@ -2364,7 +2364,7 @@ function dirTable(title,cls,dot,trips,allStops){
     return toMin(ka)-toMin(kb);
   });
   var h="<div class='dir-h "+cls+"'><span class='dot "+dot+"'></span>"+title+"</div>";
-  if(cols.length<=4){
+  if(cols.length<=3){
     h+="<div class='tbl-wrap'><table><tr>";
     cols.forEach(function(st){h+="<th>"+st+"</th>";});
     h+="<th>Режим</th></tr>";
