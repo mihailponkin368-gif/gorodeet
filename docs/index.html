@@ -2504,7 +2504,7 @@ function renderAds(){
       var t=(b.textContent||"").replace(/\s+/g," ");
       if(t.indexOf("Ваше объявление здесь")>-1&&t.indexOf("Заполните форму")>-1&&b.querySelectorAll("*").length<=4&&!b.querySelector("#ads"))bn=b;
     });
-       if(!window._adsHomeP){window._adsHomeP=box.parentNode;window._adsHomeN=box.nextSibling;}
+    if(!window._adsHomeP){window._adsHomeP=box.parentNode;window._adsHomeN=box.nextSibling;}
     if(bn&&!bn.hidden){
       bn.parentNode.insertBefore(box,bn);
       bn.style.display=keys.length?"none":"";
@@ -2515,16 +2515,22 @@ function renderAds(){
     keys.forEach(function(k){
       var a=ads[k]||{},t=a.text||"";
       var isImg=/\.(jpe?g|png|gif|webp)(\?|$)/i.test(t);
-      var d=document.createElement("div");d.className="ad-item";
-     if(a.img||isImg){var im=document.createElement("img");im.src=a.img||t;im.style.cssText="width:100%;height:150px;object-fit:cover;border-radius:14px;margin:4px 0 8px;display:block";d.appendChild(im);}
-      if(t&&!isImg)d.appendChild(document.createTextNode(t));
+      var card=document.createElement(a.url?"a":"div");
+      if(a.url){
+        card.href=a.url;card.target="_blank";card.rel="nofollow sponsored noopener";
+        card.style.cssText="text-decoration:none;display:block;color:inherit";
+      }
+      card.className="ad-item";
+      if(a.img||isImg){var im=document.createElement("img");im.src=a.img||t;im.style.cssText="width:100%;height:150px;object-fit:cover;border-radius:14px;margin:4px 0 8px;display:block";card.appendChild(im);}
+      if(t&&!isImg)card.appendChild(document.createTextNode(t));
+      if(a.url){var lb=document.createElement("div");lb.textContent="Перейти →";lb.style.cssText="margin-top:8px;color:#5b9bff;font-size:14px";card.appendChild(lb);}
       if(isAdmin){
         var del=document.createElement("button");
         del.textContent="Удалить";del.style.cssText="margin-top:8px;background:#ef4444;border:none;color:#fff;padding:6px 12px;border-radius:8px;cursor:pointer";
-        del.onclick=function(){if(confirm("Удалить объявление?"))db.ref("ads/"+city+"/"+k).remove();};
-        d.appendChild(del);
+        del.onclick=function(ev){ev.preventDefault();ev.stopPropagation();if(confirm("Удалить объявление?"))db.ref("ads/"+city+"/"+k).remove();};
+        card.appendChild(del);
       }
-      box.appendChild(d);
+      box.appendChild(card);
     });
   });
 }
@@ -2547,14 +2553,16 @@ function showRequests(){
       d.innerHTML="<b>"+(r.city==="ven"?"Венгерово":r.city==="chu"?"Чулым":r.city==="mosh"?"Мошково":r.city==="kolv"?"Колывань":r.city==="msl"?"Маслянино":r.city==="koc"?"Коченёво":r.city==="cher"?"Черепаново":r.city==="ord"?"Ордынское":r.city==="suz"?"Сузун":r.city==="kar"?"Каргат":r.city==="ub"?"Убинское":r.city==="ust"?"Усть-Тарка":r.city==="sv"?"Северное":r.city==="bgn"?"Баган":"Болотное")+"</b><br>"+r.text;
       var pub=document.createElement("button");
       pub.textContent="Опубликовать";pub.style.cssText="margin:8px 8px 0 0;background:#22c55e;border:none;color:#fff;padding:6px 12px;border-radius:8px;cursor:pointer";
-      pub.onclick=function(){
-        var img=prompt("Ссылка на картинку (оставь пустой, если без картинки):")||"";
-        if(!img && !r.text){alert("Нужен текст или картинка");return;}
-        var obj={date:Date.now()};
-        if(r.text)obj.text=r.text;
-        if(img)obj.img=img;
-        db.ref("ads/"+r.city).push(obj);db.ref("requests/"+k).remove();
-      };
+     pub.onclick=function(){
+  var img=prompt("Ссылка на картинку (оставь пустой, если без картинки):")||"";
+  var url=prompt("Кликабельная ссылка перехода (можно с ?erid=..., пусто — без ссылки):")||"";
+  if(!img && !r.text && !url){alert("Нужен текст или картинка");return;}
+  var obj={date:Date.now()};
+  if(r.text)obj.text=r.text;
+  if(img)obj.img=img;
+  if(url)obj.url=url;
+  db.ref("ads/"+r.city).push(obj);db.ref("requests/"+k).remove();
+};
       var del=document.createElement("button");
       del.textContent="Отклонить";del.style.cssText="margin-top:8px;background:#6b7280;border:none;color:#fff;padding:6px 12px;border-radius:8px;cursor:pointer";
       del.onclick=function(){db.ref("requests/"+k).remove();};
